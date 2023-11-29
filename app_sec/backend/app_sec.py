@@ -9,7 +9,7 @@ import bcrypt
 from  db_aux import add_product, change_product, rate_comment_product 
 import bleach # Sanitize users input
 #!: CWE 307-1 (vai ser preciso pip install Flask-Limiter)
-from flask_limiter import limiter
+#from flask_limiter import limiter
 from flask_limiter.util import get_remote_address
 
 app = Flask(__name__)
@@ -54,8 +54,8 @@ def signup():
 
 
 @app.route('/login', methods=['GET', 'POST'])
-@limiter.limit("5/hour")
-@limiter.limit("20/day") 
+#@limiter.limit("5/hour")
+#@limiter.limit("20/day") 
 def login():
     if request.method == 'POST':
         email = bleach.clean(request.form['email'], strip=True)
