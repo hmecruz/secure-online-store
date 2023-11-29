@@ -45,7 +45,7 @@ function RegisterPage() {
   const handleSubmit = () => {
     if (!passwordRequirements(password)) {
       //!: CWE 521
-      setPassError(true);
+      //setPassError(true);
       return;
     }
     if (!isValidInput(Fname, Lname, email, password)) {

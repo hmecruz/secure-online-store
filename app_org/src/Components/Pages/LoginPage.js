@@ -56,8 +56,6 @@ function LoginPage() {
   const isValidInput = (email, password) => {
     //!: CWE 472
     return (
-      Fname.length > 0 &&
-      Lname.length > 0 &&
       email.includes("@") &&
       password.length >= 8
     );
