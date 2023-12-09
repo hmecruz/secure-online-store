@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2023.10.21)  8 NOV 2023 11:50
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2023.10.21)  9 DEC 2023 18:28
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -851,23 +851,7 @@ Package csquotes Info: ... found 'babel' package.
 Package csquotes Info: Adjusting default style.
 Package csquotes Info: Redefining alias 'default' -> 'portuguese'.
 
-(./Relatorio.aux
-
-LaTeX Warning: Label `sec.sign' multiply defined.
-
-
-LaTeX Warning: Label `sec.sign' multiply defined.
-
-
-LaTeX Warning: Label `fig:cwe79-JS1' multiply defined.
-
-
-LaTeX Warning: Label `fig:cwe541-ex2' multiply defined.
-
-
-LaTeX Warning: Label `fig:fig:cwe710-ex2' multiply defined.
-
-)
+(./Relatorio.aux)
 \openout1 = `Relatorio.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 4.
@@ -986,7 +970,7 @@ Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: End \AtBeginDocument code.
  (./defini√ß√µes.tex) (./capa.tex
-<logotipo_ua.png, id=104, 513.92pt x 192.72pt>
+<logotipo_ua.png, id=24, 513.92pt x 192.72pt>
 File: logotipo_ua.png Graphic file (type png)
 <use logotipo_ua.png>
 Package pdftex.def Info: logotipo_ua.png  used on input line 4.
@@ -1000,98 +984,123 @@ er (name{page.1}) has been already used, duplicate ignored
                    \relax 
 l.36 \maketitle
                 [1]) (./resumo.tex
-Package acronym Info: Label `acro:cia' newly defined as it shall be overridden
-although it is yet undefined on input line 5.
-Package acronym Info: Label `acro:cwe' newly defined as it shall be overridden
-although it is yet undefined on input line 5.
-LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 9
-.
+! Undefined control sequence.
+l.3 ...ectuado no decorrer do Projecto N¬∫1 de \af
+                                                  {sio} de  de um website lo...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
 
-(/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
-File: t1cmtt.fd 2019/12/16 v2.5j Standard LaTeX font definitions
-)
-LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <10> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 9.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 9.
+! Missing $ inserted.
+<inserted text> 
+                $
+l.7 ...P ASVS checklist) sobre a aplica√ß√£o (app_
+                                                  sec anterior) de acordo co...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
 
+LaTeX Font Info:    Trying to load font information for U+msa on input line 7.
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 9.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 7.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
+
+LaTeX Warning: Command \textordmasculine invalid in math mode on input line 8.
+
+
+LaTeX Warning: Command \textordmasculine invalid in math mode on input line 8.
+
+
+LaTeX Warning: Command \c invalid in math mode on input line 8.
+
+
+LaTeX Warning: Command \textordmasculine invalid in math mode on input line 9.
+
+
+LaTeX Warning: Command \textordmasculine invalid in math mode on input line 9.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 9.
+
+
+LaTeX Warning: Command \c invalid in math mode on input line 9.
+
+
+LaTeX Warning: Command \~ invalid in math mode on input line 9.
+
+! Missing $ inserted.
+<inserted text> 
+                $
+l.10 
+     
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+Missing character: There is no ∫ in font cmr10!
+Missing character: There is no Á in font cmr10!
+Missing character: There is no ∫ in font cmr10!
+Missing character: There is no Û in font cmr10!
+Missing character: There is no Á in font cmr10!
+Missing character: There is no ı in font cmr10!
+
+Overfull \hbox (140.28001pt too wide) in paragraph at lines 5--10
+\T1/cmr/m/n/10 ASVS chec-klist) so-bre a apli-ca-Á„o (app$[]\OML/cmm/m/it/10 ec
+anterior\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 deacordocomASVS: \OMS/cmsy/m/n/10 ^^@
+ \OT1/cmr/m/n/10 2)\OML/cmm/m/it/10 Implementarmelhoriasdeseguranaresultantesda
+Auditoria: \OMS/cmsy/m/n/10 ^^@
+ []
+
+
+Overfull \hbox (2.36932pt too wide) in paragraph at lines 5--10
+\OT1/cmr/m/n/10 3)\OML/cmm/m/it/10 Efectualrelatrioquedetalhaedescreveimpactodo
+sproblemasidentificadosesuascorreesimplementadas:$ 
+ []
+
+LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 3
+0.
+(/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
+File: t1cmtt.fd 2019/12/16 v2.5j Standard LaTeX font definitions
+)
+LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <10> not available
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 30.
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <7> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 9.
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 30.
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <5> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 9.
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 30.
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.11 \end{abstract}
-                    [1]) (./Relatorio.toc)
+l.32 \end{abstract}
+                    [1] [2]) (./Relatorio.toc)
 \tf@toc=\write5
 \openout5 = `Relatorio.toc'.
 
- [2
+ [3
 
-] [3] (./Relatorio.lof
-Overfull \hbox (11.60832pt too wide) in paragraph at lines 23--23
- [][] [][]\T1/cmr/m/n/10 CWE-256: Ver-s„o Se-gura: Hashing de Pas-swords an-tes
- de "in-sert- Base de Da-dos(db_inserts.py)[] [][]  
- []
-
-
-Overfull \hbox (1.63853pt too wide) in paragraph at lines 28--28
- [][] [][]\T1/cmr/m/n/10 CWE-284: Ver-s„o Se-gura: @app.route change_product_ro
-ute() - Base de Da-dos(app_sec.py)[] [][]  
- []
-
-[4
-
-]
-Overfull \hbox (34.07506pt too wide) in paragraph at lines 44--44
- [][] [][]\T1/cmr/m/n/10 CWE-521: Exem-plo 1 - Ver-s„o In-se-gura: Re-gis-ter-P
-age (app/src/Components/Pages/RegisterPage.js)[] [][]  
- []
-
-)
+] (./Relatorio.lof)
 \tf@lof=\write6
 \openout6 = `Relatorio.lof'.
 
- [1] [2] [3
+ [1
+
+]
+[2
 
 ]
 Cap\'{\i }tulo 1.
-Package acronym Info: Label `acro:deti' newly defined as it shall be overridden
-
-although it is yet undefined on input line 50.
-Package acronym Info: Label `acro:ua' newly defined as it shall be overridden
-although it is yet undefined on input line 50.
-Package acronym Info: Label `acro:uc' newly defined as it shall be overridden
-although it is yet undefined on input line 50.
-Package acronym Info: Label `acro:sio' newly defined as it shall be overridden
-although it is yet undefined on input line 50.
-Package acronym Info: Label `acro:leci' newly defined as it shall be overridden
-
-although it is yet undefined on input line 50.
-Package acronym Info: Label `acro:pc' newly defined as it shall be overridden
-although it is yet undefined on input line 62.
-Package acronym Info: Label `acro:www' newly defined as it shall be overridden
-although it is yet undefined on input line 62.
-
-Underfull \hbox (badness 10000) in paragraph at lines 62--63
-
- []
-
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.78 \chapter
-             {Funcionamento Previsto do Website} [1
+l.61 \chapter
+             {Titulo 2} [1
 
 ]
 Cap\'{\i }tulo 2.
@@ -1099,875 +1108,99 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.111 \subsubsection
-                    {Safe Cart} [1
+l.69 \chapter
+             {Titulo 3} [1
 
 ]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has 
-been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.127 \chapter
-              {Vulnerabilidades e Correc√ß√µes} [2]
 Cap\'{\i }tulo 3.
 
-Underfull \hbox (badness 10000) in paragraph at lines 130--131
-
- []
+LaTeX Warning: Reference `A' on page 1 undefined on input line 74.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 132--133
+LaTeX Warning: Reference `D' on page 1 undefined on input line 75.
 
- []
+
+LaTeX Warning: Reference `G' on page 1 undefined on input line 76.
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.152 	\item \ref
-                 {sec.cwe319} CWE-319: Cleartext Transmission of Sensitive I...
-[1
+l.90 \chapter
+             *{Conclus√£o:} [1
 
-]
-Underfull \hbox (badness 10000) in paragraph at lines 167--169
-
- []
-
-<images/CWE-20_cod1v.png, id=417, 688.5725pt x 259.97125pt>
-File: images/CWE-20_cod1v.png Graphic file (type png)
-<use images/CWE-20_cod1v.png>
-Package pdftex.def Info: images/CWE-20_cod1v.png  used on input line 180.
-(pdftex.def)             Requested size: 455.24408pt x 171.87906pt.
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has 
-been already used, duplicate ignored
+]pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has
+ been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.185 \subsubsection
-                    {Correc√ß√£o (app\_sec):} [2]
-Underfull \hbox (badness 10000) in paragraph at lines 186--187
+l.97 \chapter
+             *{Contribui√ß√µes dos Autores} [2
+
+]
+Underfull \hbox (badness 10000) in paragraph at lines 99--100
 
  []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 188--189
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 190--191
-
- []
-
-<images/CWE-20-cod1s.png, id=425, 715.67375pt x 163.61125pt>
-File: images/CWE-20-cod1s.png Graphic file (type png)
-<use images/CWE-20-cod1s.png>
-Package pdftex.def Info: images/CWE-20-cod1s.png  used on input line 194.
-(pdftex.def)             Requested size: 455.24408pt x 104.07422pt.
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.3}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.207 
-       [3 <./images/CWE-20_cod1v.png> <./images/CWE-20-cod1s.png>]
-
-LaTeX Warning: Reference `fig:cwe79-JS2' on page 4 undefined on input line 218.
-
-
-
-Overfull \hbox (50.1095pt too wide) in paragraph at lines 216--219
-[]\T1/cmr/m/n/10 Esta vul-ne-ra-bi-li-dade est· pre-sente nas fun-Áıes, \T1/cmr
-/bx/n/10 lo-gin()\T1/cmr/m/n/10 , \T1/cmr/bx/n/10 rate_comment_product_route()\
-T1/cmr/m/n/10 , \T1/cmr/bx/n/10 add_product()\T1/cmr/m/n/10 ,
- []
-
-<images/CWE79-rateProduct.png, id=435, 575.751pt x 242.70676pt>
-File: images/CWE79-rateProduct.png Graphic file (type png)
-<use images/CWE79-rateProduct.png>
-Package pdftex.def Info: images/CWE79-rateProduct.png  used on input line 222.
-(pdftex.def)             Requested size: 455.24408pt x 191.91399pt.
-<images/CWE-79-1.png, id=436, 1903.11pt x 980.66376pt>
-File: images/CWE-79-1.png Graphic file (type png)
-<use images/CWE-79-1.png>
-Package pdftex.def Info: images/CWE-79-1.png  used on input line 229.
-(pdftex.def)             Requested size: 455.24408pt x 234.586pt.
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-pdfTeX warning (ext4): destination with the same identifier (name{page.4}) has 
-been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.233 
-       [4 <./images/CWE79-rateProduct.png>]
-<images/CWE-79-3.png, id=443, 1049.9225pt x 209.78375pt>
-File: images/CWE-79-3.png Graphic file (type png)
-<use images/CWE-79-3.png>
-Package pdftex.def Info: images/CWE-79-3.png  used on input line 236.
-(pdftex.def)             Requested size: 455.24408pt x 90.96068pt.
-<images/CWE-79-2.png, id=444, 1903.11pt x 980.66376pt>
-File: images/CWE-79-2.png Graphic file (type png)
-<use images/CWE-79-2.png>
-Package pdftex.def Info: images/CWE-79-2.png  used on input line 243.
-(pdftex.def)             Requested size: 455.24408pt x 234.586pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[5 <./images/CWE-79-1.png> <./images/CWE-79-3.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 250--251
-
- []
-
-<images/CWE79-rateProduct-Secure.png, id=453, 575.14874pt x 273.27094pt>
-File: images/CWE79-rateProduct-Secure.png Graphic file (type png)
-<use images/CWE79-rateProduct-Secure.png>
-Package pdftex.def Info: images/CWE79-rateProduct-Secure.png  used on input lin
-e 254.
-(pdftex.def)             Requested size: 455.24408pt x 216.30698pt.
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[6 <./images/CWE-79-2.png> <./images/CWE79-rateProduct-Secure.png>]
-<images/CWE-89-Register.png, id=461, 870.8535pt x 325.81725pt>
-File: images/CWE-89-Register.png Graphic file (type png)
-<use images/CWE-89-Register.png>
-Package pdftex.def Info: images/CWE-89-Register.png  used on input line 289.
-(pdftex.def)             Requested size: 455.24408pt x 170.32082pt.
-<images/CWE-89-Inject.png, id=462, 1910.13625pt x 989.6975pt>
-File: images/CWE-89-Inject.png Graphic file (type png)
-<use images/CWE-89-Inject.png>
-Package pdftex.def Info: images/CWE-89-Inject.png  used on input line 296.
-(pdftex.def)             Requested size: 455.24408pt x 235.87108pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[7 <./images/CWE-89-Register.png>]
-<images/CWE-89-Sucess.png, id=470, 1910.13625pt x 989.6975pt>
-File: images/CWE-89-Sucess.png Graphic file (type png)
-<use images/CWE-89-Sucess.png>
-Package pdftex.def Info: images/CWE-89-Sucess.png  used on input line 303.
-(pdftex.def)             Requested size: 455.24408pt x 235.87108pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 312--313
-
- []
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[8 <./images/CWE-89-Inject.png> <./images/CWE-89-Sucess.png>]
-<images/CWE89-Register-Secure.png, id=480, 682.04813pt x 376.40625pt>
-File: images/CWE89-Register-Secure.png Graphic file (type png)
-<use images/CWE89-Register-Secure.png>
-Package pdftex.def Info: images/CWE89-Register-Secure.png  used on input line 3
-17.
-(pdftex.def)             Requested size: 455.24408pt x 251.2432pt.
-<images/CWE-200-vulneravel1.jpg, id=481, 970.62625pt x 519.9425pt>
-File: images/CWE-200-vulneravel1.jpg Graphic file (type jpg)
-<use images/CWE-200-vulneravel1.jpg>
-Package pdftex.def Info: images/CWE-200-vulneravel1.jpg  used on input line 344
-.
-(pdftex.def)             Requested size: 455.24408pt x 243.86525pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[9 <./images/CWE89-Register-Secure.png>]
-<images/CWE-200-vulneravel2.jpg, id=488, 1002.74625pt x 528.97626pt>
-File: images/CWE-200-vulneravel2.jpg Graphic file (type jpg)
-<use images/CWE-200-vulneravel2.jpg>
-Package pdftex.def Info: images/CWE-200-vulneravel2.jpg  used on input line 351
-.
-(pdftex.def)             Requested size: 455.24408pt x 240.15184pt.
-<images/CWE-200-cod1v.png, id=489, 1296.845pt x 224.84pt>
-File: images/CWE-200-cod1v.png Graphic file (type png)
-<use images/CWE-200-cod1v.png>
-Package pdftex.def Info: images/CWE-200-cod1v.png  used on input line 358.
-(pdftex.def)             Requested size: 455.24408pt x 78.92847pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[10 <./images/CWE-200-vulneravel1.jpg> <./images/CWE-200-vulneravel2.jpg>]
-<images/CWE-200-segura.jpg, id=495, 1004.75375pt x 506.89375pt>
-File: images/CWE-200-segura.jpg Graphic file (type jpg)
-<use images/CWE-200-segura.jpg>
-Package pdftex.def Info: images/CWE-200-segura.jpg  used on input line 367.
-(pdftex.def)             Requested size: 455.24408pt x 229.66246pt.
-<images/CWE-200-cod1s.png, id=496, 1366.10374pt x 437.635pt>
-File: images/CWE-200-cod1s.png Graphic file (type png)
-<use images/CWE-200-cod1s.png>
-Package pdftex.def Info: images/CWE-200-cod1s.png  used on input line 374.
-(pdftex.def)             Requested size: 455.24408pt x 145.83568pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 384--386
-
- []
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[11 <./images/CWE-200-cod1v.png> <./images/CWE-200-segura.jpg> <./images/CWE-20
-0-cod1s.png>]
-<images/CWE-256-cod1v.png, id=506, 400.49625pt x 160.1985pt>
-File: images/CWE-256-cod1v.png Graphic file (type png)
-<use images/CWE-256-cod1v.png>
-Package pdftex.def Info: images/CWE-256-cod1v.png  used on input line 391.
-(pdftex.def)             Requested size: 455.24408pt x 182.10751pt.
-<images/CWE-256-BDv.png, id=507, 864.22874pt x 138.5175pt>
-File: images/CWE-256-BDv.png Graphic file (type png)
-<use images/CWE-256-BDv.png>
-Package pdftex.def Info: images/CWE-256-BDv.png  used on input line 398.
-(pdftex.def)             Requested size: 455.24408pt x 72.96584pt.
-
-Overfull \hbox (28.31195pt too wide) in paragraph at lines 403--404
-[]\T1/cmr/m/n/10 Como se pode ve-ri-fi-car, as \T1/cmr/m/it/10 pas-swords \T1/c
-mr/m/n/10 dos uti-li-za-do-res in-se-ri-dos s„o guar-da-das (de forma in-cor-re
-cta/vulner·vel)
- []
-
-<images/CWE-256-Hashing.png, id=510, 686.565pt x 122.4575pt>
-File: images/CWE-256-Hashing.png Graphic file (type png)
-<use images/CWE-256-Hashing.png>
-Package pdftex.def Info: images/CWE-256-Hashing.png  used on input line 410.
-(pdftex.def)             Requested size: 455.24408pt x 81.19775pt.
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[12 <./images/CWE-256-cod1v.png> <./images/CWE-256-BDv.png>]
-<images/CWE-256-BDs.png, id=519, 827.09pt x 170.6375pt>
-File: images/CWE-256-BDs.png Graphic file (type png)
-<use images/CWE-256-BDs.png>
-Package pdftex.def Info: images/CWE-256-BDs.png  used on input line 417.
-(pdftex.def)             Requested size: 455.24408pt x 93.92381pt.
-<images/CWE-284-product_route.png, id=520, 331.83975pt x 158.994pt>
-File: images/CWE-284-product_route.png Graphic file (type png)
-<use images/CWE-284-product_route.png>
-Package pdftex.def Info: images/CWE-284-product_route.png  used on input line 4
-39.
-(pdftex.def)             Requested size: 455.24408pt x 218.13585pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[13 <./images/CWE-256-Hashing.png> <./images/CWE-256-BDs.png>]
-<images/CWE-284-change_product_route.png, id=531, 577.55775pt x 186.6975pt>
-File: images/CWE-284-change_product_route.png Graphic file (type png)
-<use images/CWE-284-change_product_route.png>
-Package pdftex.def Info: images/CWE-284-change_product_route.png  used on input
- line 446.
-(pdftex.def)             Requested size: 455.24408pt x 147.16464pt.
-<images/CWE-284-product_route-secure.png, id=534, 657.2053pt x 365.86688pt>
-File: images/CWE-284-product_route-secure.png Graphic file (type png)
-<use images/CWE-284-product_route-secure.png>
-Package pdftex.def Info: images/CWE-284-product_route-secure.png  used on input
- line 461.
-(pdftex.def)             Requested size: 455.24408pt x 253.43654pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[14 <./images/CWE-284-product_route.png> <./images/CWE-284-change_product_route
-.png>]
-<images/CWE-284-change_product_route-secure.png, id=542, 879.285pt x 364.36125p
-t>
-File: images/CWE-284-change_product_route-secure.png Graphic file (type png)
-<use images/CWE-284-change_product_route-secure.png>
-Package pdftex.def Info: images/CWE-284-change_product_route-secure.png  used o
-n input line 468.
-(pdftex.def)             Requested size: 455.24408pt x 188.64053pt.
-<images/CWE307-unsafe-app.png, id=543, 383.63326pt x 213.79875pt>
-File: images/CWE307-unsafe-app.png Graphic file (type png)
-<use images/CWE307-unsafe-app.png>
-Package pdftex.def Info: images/CWE307-unsafe-app.png  used on input line 484.
-(pdftex.def)             Requested size: 366.24527pt x 204.10918pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[15 <./images/CWE-284-product_route-secure.png> <./images/CWE-284-change_produc
-t_route-secure.png>]
-<images/CWE307-safe-sec_app.png, id=552, 490.2315pt x 257.16075pt>
-File: images/CWE307-safe-sec_app.png Graphic file (type png)
-<use images/CWE307-safe-sec_app.png>
-Package pdftex.def Info: images/CWE307-safe-sec_app.png  used on input line 493
-.
-(pdftex.def)             Requested size: 366.24527pt x 192.12453pt.
-<images/CWE307-safe-sec_db_tables.png, id=553, 374.5995pt x 252.945pt>
-File: images/CWE307-safe-sec_db_tables.png Graphic file (type png)
-<use images/CWE307-safe-sec_db_tables.png>
-Package pdftex.def Info: images/CWE307-safe-sec_db_tables.png  used on input li
-ne 499.
-(pdftex.def)             Requested size: 366.24527pt x 247.30547pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[16 <./images/CWE307-unsafe-app.png> <./images/CWE307-safe-sec_app.png>]
-<images/CWE307-safe2-sec_app.png, id=563, 373.99725pt x 231.86626pt>
-File: images/CWE307-safe2-sec_app.png Graphic file (type png)
-<use images/CWE307-safe2-sec_app.png>
-Package pdftex.def Info: images/CWE307-safe2-sec_app.png  used on input line 50
-6.
-(pdftex.def)             Requested size: 366.24527pt x 227.07523pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[17 <./images/CWE307-safe-sec_db_tables.png> <./images/CWE307-safe2-sec_app.png
->]
-<images/CWE-311-Register.png, id=570, 869.649pt x 330.63525pt>
-File: images/CWE-311-Register.png Graphic file (type png)
-<use images/CWE-311-Register.png>
-Package pdftex.def Info: images/CWE-311-Register.png  used on input line 526.
-(pdftex.def)             Requested size: 455.24408pt x 173.08159pt.
-<images/CWE-311-hashFunction.png, id=572, 426.84468pt x 51.19125pt>
-File: images/CWE-311-hashFunction.png Graphic file (type png)
-<use images/CWE-311-hashFunction.png>
-Package pdftex.def Info: images/CWE-311-hashFunction.png  used on input line 53
-5.
-(pdftex.def)             Requested size: 455.24408pt x 54.60068pt.
-<images/CWE-311-Admins.png, id=573, 1273.00594pt x 67.75313pt>
-File: images/CWE-311-Admins.png Graphic file (type png)
-<use images/CWE-311-Admins.png>
-Package pdftex.def Info: images/CWE-311-Admins.png  used on input line 542.
-(pdftex.def)             Requested size: 455.24408pt x 24.22879pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[18 <./images/CWE-311-Register.png> <./images/CWE-311-hashFunction.png>]
-<images/CWE-311-Register-Bcrypt.png, id=581, 677.53125pt x 379.4175pt>
-File: images/CWE-311-Register-Bcrypt.png Graphic file (type png)
-<use images/CWE-311-Register-Bcrypt.png>
-Package pdftex.def Info: images/CWE-311-Register-Bcrypt.png  used on input line
- 554.
-(pdftex.def)             Requested size: 455.24408pt x 254.94365pt.
-<images/CWE-319-cod2v.png, id=582, 422.17725pt x 282.45525pt>
-File: images/CWE-319-cod2v.png Graphic file (type png)
-<use images/CWE-319-cod2v.png>
-Package pdftex.def Info: images/CWE-319-cod2v.png  used on input line 572.
-(pdftex.def)             Requested size: 455.24408pt x 304.59026pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[19 <./images/CWE-311-Admins.png> <./images/CWE-311-Register-Bcrypt.png>]
-<images/CWE-319-cod2s.png, id=593, 654.445pt x 377.41pt>
-File: images/CWE-319-cod2s.png Graphic file (type png)
-<use images/CWE-319-cod2s.png>
-Package pdftex.def Info: images/CWE-319-cod2s.png  used on input line 584.
-(pdftex.def)             Requested size: 455.24408pt x 262.53241pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[20 <./images/CWE-319-cod2v.png>]
-<images/CWE472-unsafe-LoginPage.png, id=602, 518.53725pt x 153.57375pt>
-File: images/CWE472-unsafe-LoginPage.png Graphic file (type png)
-<use images/CWE472-unsafe-LoginPage.png>
-Package pdftex.def Info: images/CWE472-unsafe-LoginPage.png  used on input line
- 600.
-(pdftex.def)             Requested size: 412.02156pt x 122.02727pt.
-<images/CWE472-unsafe-RegisterPage.png, id=603, 312.56775pt x 90.93974pt>
-File: images/CWE472-unsafe-RegisterPage.png Graphic file (type png)
-<use images/CWE472-unsafe-RegisterPage.png>
-Package pdftex.def Info: images/CWE472-unsafe-RegisterPage.png  used on input l
-ine 606.
-(pdftex.def)             Requested size: 366.24527pt x 106.55724pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[21 <./images/CWE-319-cod2s.png>]
-<images/CWE472-safe-LoginPage.png, id=613, 324.61275pt x 250.536pt>
-File: images/CWE472-safe-LoginPage.png Graphic file (type png)
-<use images/CWE472-safe-LoginPage.png>
-Package pdftex.def Info: images/CWE472-safe-LoginPage.png  used on input line 6
-15.
-(pdftex.def)             Requested size: 366.24527pt x 282.68184pt.
-<images/CWE472-safe-RegisterPage.png, id=614, 253.54726pt x 175.857pt>
-File: images/CWE472-safe-RegisterPage.png Graphic file (type png)
-<use images/CWE472-safe-RegisterPage.png>
-Package pdftex.def Info: images/CWE472-safe-RegisterPage.png  used on input lin
-e 621.
-(pdftex.def)             Requested size: 366.24527pt x 254.03621pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[22 <./images/CWE472-unsafe-LoginPage.png> <./images/CWE472-unsafe-RegisterPage
-.png>]
-<images/CWE472-safe-functionValidInput.png, id=622, 244.5135pt x 81.906pt>
-File: images/CWE472-safe-functionValidInput.png Graphic file (type png)
-<use images/CWE472-safe-functionValidInput.png>
-Package pdftex.def Info: images/CWE472-safe-functionValidInput.png  used on inp
-ut line 627.
-(pdftex.def)             Requested size: 366.24527pt x 122.6887pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[23 <./images/CWE472-safe-LoginPage.png> <./images/CWE472-safe-RegisterPage.png
->]
-<images/CWE521-unsafe.png, id=629, 387.24675pt x 115.632pt>
-File: images/CWE521-unsafe.png Graphic file (type png)
-<use images/CWE521-unsafe.png>
-Package pdftex.def Info: images/CWE521-unsafe.png  used on input line 645.
-(pdftex.def)             Requested size: 455.24408pt x 135.94524pt.
-<images/CWE521-safe-RegisterPage1.png, id=631, 187.902pt x 57.816pt>
-File: images/CWE521-safe-RegisterPage1.png Graphic file (type png)
-<use images/CWE521-safe-RegisterPage1.png>
-Package pdftex.def Info: images/CWE521-safe-RegisterPage1.png  used on input li
-ne 654.
-(pdftex.def)             Requested size: 366.24527pt x 112.7063pt.
-<images/CWE521-safe-RegisterPage2.png, id=632, 327.624pt x 94.55325pt>
-File: images/CWE521-safe-RegisterPage2.png Graphic file (type png)
-<use images/CWE521-safe-RegisterPage2.png>
-Package pdftex.def Info: images/CWE521-safe-RegisterPage2.png  used on input li
-ne 660.
-(pdftex.def)             Requested size: 366.24527pt x 105.70845pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[24 <./images/CWE472-safe-functionValidInput.png> <./images/CWE521-unsafe.png>]
-
-Underfull \hbox (badness 10000) in paragraph at lines 670--671
-
- []
-
-<images/CWE-541-EX1.png, id=643, 867.24pt x 417.35925pt>
-File: images/CWE-541-EX1.png Graphic file (type png)
-<use images/CWE-541-EX1.png>
-Package pdftex.def Info: images/CWE-541-EX1.png  used on input line 676.
-(pdftex.def)             Requested size: 455.24408pt x 219.08504pt.
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[25 <./images/CWE521-safe-RegisterPage1.png> <./images/CWE521-safe-RegisterPage
-2.png>]
-<images/CWE-541-EX2.png, id=652, 550.4565pt x 334.24875pt>
-File: images/CWE-541-EX2.png Graphic file (type png)
-<use images/CWE-541-EX2.png>
-Package pdftex.def Info: images/CWE-541-EX2.png  used on input line 683.
-(pdftex.def)             Requested size: 455.24408pt x 276.44205pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[26 <./images/CWE-541-EX1.png> <./images/CWE-541-EX2.png>]
-File: images/CWE-541-EX2.png Graphic file (type png)
-<use images/CWE-541-EX2.png>
-Package pdftex.def Info: images/CWE-541-EX2.png  used on input line 693.
-(pdftex.def)             Requested size: 455.24408pt x 276.44205pt.
-
-Overfull \hbox (3.08626pt too wide) in paragraph at lines 702--704
-[]\T1/cmr/m/n/10 Campos de da-dos sen-sÌ-veis, como pas-swords, em in-ter-fa-ce
-s de uti-li-za-dor de-vem ser "mas-ca-ra-dos"durante
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 702--704
-
- []
-
-<images/CWE549-unsafe-register.png, id=661, 412.54124pt x 290.88675pt>
-File: images/CWE549-unsafe-register.png Graphic file (type png)
-<use images/CWE549-unsafe-register.png>
-Package pdftex.def Info: images/CWE549-unsafe-register.png  used on input line 
-712.
-(pdftex.def)             Requested size: 164.80923pt x 116.2106pt.
-<images/CWE549-unsafe-login.png, id=662, 213.79875pt x 280.6485pt>
-File: images/CWE549-unsafe-login.png Graphic file (type png)
-<use images/CWE549-unsafe-login.png>
-Package pdftex.def Info: images/CWE549-unsafe-login.png  used on input line 718
-.
-(pdftex.def)             Requested size: 164.80923pt x 216.33981pt.
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[27]
-<images/CWE549-unsafe-RegisterPage.png, id=669, 739.563pt x 63.8385pt>
-File: images/CWE549-unsafe-RegisterPage.png Graphic file (type png)
-<use images/CWE549-unsafe-RegisterPage.png>
-Package pdftex.def Info: images/CWE549-unsafe-RegisterPage.png  used on input l
-ine 726.
-(pdftex.def)             Requested size: 455.24408pt x 39.29697pt.
-<images/CWE549-unsafe-LoginPage.png, id=670, 685.3605pt x 37.94176pt>
-File: images/CWE549-unsafe-LoginPage.png Graphic file (type png)
-<use images/CWE549-unsafe-LoginPage.png>
-Package pdftex.def Info: images/CWE549-unsafe-LoginPage.png  used on input line
- 733.
-(pdftex.def)             Requested size: 455.24408pt x 25.20256pt.
-<images/CWE549-safe-register.png, id=675, 321.6015pt x 248.72925pt>
-File: images/CWE549-safe-register.png Graphic file (type png)
-<use images/CWE549-safe-register.png>
-Package pdftex.def Info: images/CWE549-safe-register.png  used on input line 74
-4.
-(pdftex.def)             Requested size: 164.80923pt x 127.46507pt.
-<images/CWE549-safe-login.png, id=676, 181.8795pt x 199.34476pt>
-File: images/CWE549-safe-login.png Graphic file (type png)
-<use images/CWE549-safe-login.png>
-Package pdftex.def Info: images/CWE549-safe-login.png  used on input line 750.
-(pdftex.def)             Requested size: 164.80923pt x 180.63747pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[28 <./images/CWE549-unsafe-register.png> <./images/CWE549-unsafe-login.png> <.
-/images/CWE549-unsafe-RegisterPage.png> <./images/CWE549-unsafe-LoginPage.png>]
-<images/CWE549-safe-RegisterPage.png, id=686, 761.244pt x 63.8385pt>
-File: images/CWE549-safe-RegisterPage.png Graphic file (type png)
-<use images/CWE549-safe-RegisterPage.png>
-Package pdftex.def Info: images/CWE549-safe-RegisterPage.png  used on input lin
-e 758.
-(pdftex.def)             Requested size: 455.24408pt x 38.17772pt.
-<images/CWE549-safe-LoginPage.png, id=687, 688.37175pt x 31.91925pt>
-File: images/CWE549-safe-LoginPage.png Graphic file (type png)
-<use images/CWE549-safe-LoginPage.png>
-Package pdftex.def Info: images/CWE549-safe-LoginPage.png  used on input line 7
-65.
-(pdftex.def)             Requested size: 455.24408pt x 21.10962pt.
-<images/CWE620-unsafe-ChangePassPage.png, id=690, 237.88875pt x 151.16475pt>
-File: images/CWE620-unsafe-ChangePassPage.png Graphic file (type png)
-<use images/CWE620-unsafe-ChangePassPage.png>
-Package pdftex.def Info: images/CWE620-unsafe-ChangePassPage.png  used on input
- line 779.
-(pdftex.def)             Requested size: 320.46199pt x 203.64609pt.
-<images/CWE620-unsafe-app.png, id=691, 419.76825pt x 278.2395pt>
-File: images/CWE620-unsafe-app.png Graphic file (type png)
-<use images/CWE620-unsafe-app.png>
-Package pdftex.def Info: images/CWE620-unsafe-app.png  used on input line 785.
-(pdftex.def)             Requested size: 320.46199pt x 212.4237pt.
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[29 <./images/CWE549-safe-register.png> <./images/CWE549-safe-login.png> <./ima
-ges/CWE549-safe-RegisterPage.png> <./images/CWE549-safe-LoginPage.png>]
-<images/CWE620-safe-ChangePassPage.png, id=703, 298.11375pt x 226.446pt>
-File: images/CWE620-safe-ChangePassPage.png Graphic file (type png)
-<use images/CWE620-safe-ChangePassPage.png>
-Package pdftex.def Info: images/CWE620-safe-ChangePassPage.png  used on input l
-ine 795.
-(pdftex.def)             Requested size: 320.46199pt x 243.43506pt.
-<images/CWE620-safe-app_sec.png, id=704, 400.49625pt x 239.09325pt>
-File: images/CWE620-safe-app_sec.png Graphic file (type png)
-<use images/CWE620-safe-app_sec.png>
-Package pdftex.def Info: images/CWE620-safe-app_sec.png  used on input line 801
-.
-(pdftex.def)             Requested size: 320.46199pt x 191.32591pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[30 <./images/CWE620-unsafe-ChangePassPage.png> <./images/CWE620-unsafe-app.png
->]
-Overfull \hbox (7.39125pt too wide) in paragraph at lines 808--808
-[]\T1/cmr/bx/n/14.4 CWE-710: Im-pro-per Adhe-rence to Co-ding Stan-dards e CWE-
-
- []
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[31 <./images/CWE620-safe-ChangePassPage.png> <./images/CWE620-safe-app_sec.png
->]
-<images/CWE-710-EX1.png, id=720, 477.785pt x 536.0025pt>
-File: images/CWE-710-EX1.png Graphic file (type png)
-<use images/CWE-710-EX1.png>
-Package pdftex.def Info: images/CWE-710-EX1.png  used on input line 818.
-(pdftex.def)             Requested size: 455.24408pt x 510.71255pt.
-<images/CWE-710-EX2.png, id=721, 675.52374pt x 504.88625pt>
-File: images/CWE-710-EX2.png Graphic file (type png)
-<use images/CWE-710-EX2.png>
-Package pdftex.def Info: images/CWE-710-EX2.png  used on input line 825.
-(pdftex.def)             Requested size: 455.24408pt x 340.25963pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[32 <./images/CWE-710-EX1.png>]
-<images/CWE-710-Modular.png, id=728, 140.525pt x 177.66376pt>
-File: images/CWE-710-Modular.png Graphic file (type png)
-<use images/CWE-710-Modular.png>
-Package pdftex.def Info: images/CWE-710-Modular.png  used on input line 835.
-(pdftex.def)             Requested size: 142.26378pt x 179.87271pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[33 <./images/CWE-710-EX2.png>]
-<images/Subtil.png, id=736, 522.95375pt x 185.69376pt>
-File: images/Subtil.png Graphic file (type png)
-<use images/Subtil.png>
-Package pdftex.def Info: images/Subtil.png  used on input line 851.
-(pdftex.def)             Requested size: 455.24408pt x 161.65427pt.
-<images/Correc√ß√£o-Subtil.png, id=738, 653.44125pt x 259.97125pt>
-File: images/Correc√ß√£o-Subtil.png Graphic file (type png)
-<use images/Correc√ß√£o-Subtil.png>
-Package pdftex.def Info: images/Correc√ß√£o-Subtil.png  used on input line 861.
-
-(pdftex.def)             Requested size: 455.24408pt x 181.11783pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[34 <./images/CWE-710-Modular.png> <./images/Subtil.png>]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 22.48724pt, for example:
-(fancyhdr)                \setlength{\headheight}{22.48724pt}.
-(fancyhdr)                You might also make \topmargin smaller to compensate:
-
-(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
-
-[35 <./images/Correc√ß√£o-Subtil.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 875--876
-
- []
-
-[36
+l.131 \begin{thebibliography}{9}
+                                 [3
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 890--891
-
- []
-
-
-Overfull \hbox (40.2488pt too wide) in paragraph at lines 903--916
- [][] 
- []
-
-[37
-
-]
-Underfull \hbox (badness 7344) in paragraph at lines 955--957
+Underfull \hbox (badness 7344) in paragraph at lines 156--158
 []\T1/cmr/m/n/10 MITRE: A Community-Developed List of Soft-ware and Hard-ware W
 e-ak-ness Ty-pes. |
  []
 
-[38
+[4
 
 ] (./Relatorio.aux)
 
 LaTeX Warning: There were undefined references.
 
 
-LaTeX Warning: There were multiply-defined labels.
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
 Package rerunfilecheck Info: File `Relatorio.out' has not changed.
-(rerunfilecheck)             Checksum: F0C01142084D811203E4A8E4019C6FA4;6716.
+(rerunfilecheck)             Checksum: C24B2532217D6D8FFFDA2DEEB46A176B;482.
 Package logreq Info: Writing requests to 'Relatorio.run.xml'.
 \openout1 = `Relatorio.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 24164 strings out of 478287
- 422369 string characters out of 5849288
- 1156552 words of memory out of 5000000
- 41743 multiletter control sequences out of 15000+600000
- 486215 words of font info for 68 fonts, out of 8000000 for 9000
+ 23402 strings out of 478287
+ 403590 string characters out of 5849288
+ 1140567 words of memory out of 5000000
+ 41219 multiletter control sequences out of 15000+600000
+ 485514 words of font info for 67 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 74i,12n,120p,1088b,2046s stack positions out of 5000i,500n,10000p,200000b,80000s
-{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t1.enc}{/usr/share/texmf/
-fonts/enc/dvips/cm-super/cm-super-ts1.enc}</usr/share/texlive/texmf-dist/fonts/
-type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/
-public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
-amsfonts/cm/cmr7.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbi1000.pfb
-></usr/share/texmf/fonts/type1/public/cm-super/sfbx1000.pfb></usr/share/texmf/f
-onts/type1/public/cm-super/sfbx1440.pfb></usr/share/texmf/fonts/type1/public/cm
--super/sfbx2074.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx2488.pfb>
-</usr/share/texmf/fonts/type1/public/cm-super/sfrm0900.pfb></usr/share/texmf/fo
-nts/type1/public/cm-super/sfrm1000.pfb></usr/share/texmf/fonts/type1/public/cm-
-super/sfrm1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1440.pfb><
-/usr/share/texmf/fonts/type1/public/cm-super/sfrm2488.pfb></usr/share/texmf/fon
-ts/type1/public/cm-super/sfti1000.pfb></usr/share/texmf/fonts/type1/public/cm-s
-uper/sftt1000.pfb>
-Output written on Relatorio.pdf (50 pages, 3454645 bytes).
+ 74i,9n,120p,1088b,1634s stack positions out of 5000i,500n,10000p,200000b,80000s
+pdfTeX warning (dest): name{section*.2} has been referenced but does not exis
+t, replaced by a fixed one
+
+pdfTeX warning (dest): name{section*.3} has been referenced but does not exist,
+ replaced by a fixed one
+
+{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t1.enc}{/usr/share/texmf/fo
+nts/enc/dvips/cm-super/cm-super-ts1.enc}</usr/share/texlive/texmf-dist/fonts/ty
+pe1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
+blic/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
+sfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
+cm/cmsy10.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1000.pfb></usr/
+share/texmf/fonts/type1/public/cm-super/sfbx1440.pfb></usr/share/texmf/fonts/ty
+pe1/public/cm-super/sfbx2074.pfb></usr/share/texmf/fonts/type1/public/cm-super/
+sfbx2488.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0900.pfb></usr/s
+hare/texmf/fonts/type1/public/cm-super/sfrm1000.pfb></usr/share/texmf/fonts/typ
+e1/public/cm-super/sfrm1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/s
+frm1440.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm2488.pfb></usr/sh
+are/texmf/fonts/type1/public/cm-super/sfti1000.pfb></usr/share/texmf/fonts/type
+1/public/cm-super/sftt1000.pfb>
+Output written on Relatorio.pdf (13 pages, 294042 bytes).
 PDF statistics:
- 898 PDF objects out of 1000 (max. 8388607)
- 684 compressed objects within 7 object streams
- 204 named destinations out of 1000 (max. 500000)
- 511 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 207 PDF objects out of 1000 (max. 8388607)
+ 154 compressed objects within 2 object streams
+ 30 named destinations out of 1000 (max. 500000)
+ 46 words of extra memory for PDF output out of 10000 (max. 10000000)
 
