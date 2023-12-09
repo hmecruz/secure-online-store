@@ -19,7 +19,7 @@ Base = declarative_base()
 # -----                                                                           ----- #
 
 class User(Base):
-	__tablename__ = "users"
+	__tablename__ = "customers"
 
 	user_id = Column(Integer, primary_key=True)
 	fname   = Column(String(32), nullable=False)

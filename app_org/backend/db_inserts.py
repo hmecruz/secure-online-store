@@ -31,23 +31,22 @@ def insert_data(session):
     ]
 
     purchased_items_data = [
-        {"purch_id": 1, "product_id": 1, "quantity": 2},
-        {"purch_id": 1, "product_id": 2, "quantity": 1},
-        {"purch_id": 2, "product_id": 3, "quantity": 3},
-        {"purch_id": 3, "product_id": 3, "quantity": 1},
-        {"purch_id": 3, "product_id": 2, "quantity": 2},
+        {"purch_id": 1, "product_id": 1, "quantity": 2, "items": None, "total_cost": None},
+        {"purch_id": 1, "product_id": 2, "quantity": 1, "items": None, "total_cost": None},
+        {"purch_id": 2, "product_id": 3, "quantity": 3, "items": None, "total_cost": None},
+        {"purch_id": 3, "product_id": 3, "quantity": 1, "items": None, "total_cost": None},
+        {"purch_id": 3, "product_id": 2, "quantity": 2, "items": None, "total_cost": None},
     ]
 
     products_data = [
-        {"title": 'Blue Hoodie - DETI', "descrip": 'Stay cozy and stylish in this DETI blue hoodie.', "price": 24.90},
-        {"title": 'BluE Coffee Mug - DETI', "descrip": 'Start your day studying algorithms with a touch of DETI in your mug (pun intended).', "price": 9.90},
-        {"title": 'Black DETI T-Shirt', "descrip": 'A classic black T-shirt for those hot days at the University.', "price": 14.90}
+        {"title": 'Blue Hoodie - DETI', "descrip": 'Stay cozy and stylish in this DETI blue hoodie.', "price": 24.90, "category": 'Clothing', "stock": 50, "meadrating": 4.5},
+        {"title": 'BluE Coffee Mug - DETI', "descrip": 'Start your day studying algorithms with a touch of DETI in your mug (pun intended).', "price": 9.90, "category": 'Kitchenware', "stock": 100, "meadrating": 4.0},
+        {"title": 'Black DETI T-Shirt', "descrip": 'A classic black T-shirt for those hot days at the University.', "price": 14.90, "category": 'Clothing', "stock": 75, "meadrating": 4.2}
     ]
 
     try:
         for data in user_data:
-        # Hash the password before inserting
-            hashed_password = bcrypt.hashpw(data["passwd"].encode('utf-8'), bcrypt.gensalt(rounds=2**5)) # bcrypt é o algoritmo de hash que vamos usar! gensalt gera o salt de 2^5 rounds (seguro)
+            hashed_password = bcrypt.hashpw(data["passwd"].encode('utf-8'), bcrypt.gensalt(rounds=16)) 
             data["passwd"] = hashed_password
             new_user = User(**data)
             session.add(new_user)

@@ -43,7 +43,7 @@ def signup():
                 flash("Email or nickname is already in use.", 'error')
             else:
                 # Hash de passwords!!! :)
-                hashed_password = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt())
+                hashed_password = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt(rounds=16))
                 user = User(fname=fname, lname=lname, email=email, nick=nick, passwd=hashed_password, nib=nib, role="Customer")
                 db_session.add(user)
                 db_session.commit()
@@ -89,7 +89,7 @@ def change_password():
                 flash("Current password is incorrect!", 'error')
                 return redirect('/dashboard')
 
-            hashed_password = bcrypt.hashpw(new_password.encode('utf-8'), bcrypt.gensalt())
+            hashed_password = bcrypt.hashpw(new_password.encode('utf-8'), bcrypt.gensalt(rounds=16))
             user.passwd = hashed_password
             db_session.commit()
 
