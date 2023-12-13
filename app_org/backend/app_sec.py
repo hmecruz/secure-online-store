@@ -44,7 +44,7 @@ def signup():
             else:
                 # Hash de passwords!!! :)
                 hashed_password = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt(rounds=16))
-                user = User(fname=fname, lname=lname, email=email, nick=nick, passwd=hashed_password, nib=nib, role="Customer")
+                user = User(fname=fname, lname=lname, email=email, nick=nick, passwd=hashed_password, nib=nib, role="User")
                 db_session.add(user)
                 db_session.commit()
                 flash("Registration complete!", 'SUCESS')
@@ -405,8 +405,8 @@ def check_role():
 
         if user:
             role = user.role
-            if role == "Customer":
-                return "Customer", jsonify({'message': f"The user with email {email} is a Customer."})
+            if role == "User":
+                return "User", jsonify({'message': f"The user with email {email} is a User."})
             elif role == "Admin":
                 return "Admin", jsonify({'message': f"The user with email {email} is an Admin."})
             else:

@@ -17,11 +17,11 @@ def insert_data(session):
     user_data = [
         {"fname": 'Gonçalo', "lname": 'Costa', "email": 'goncosta@gmail.com', "nick": 'Costa', "passwd": 'PizzaSemFrutas!8246', "nib": None, "role": "Admin" },
         {"fname": 'Humberto', "lname": 'Oliveira', "email": 'humbertoliveira@gmail.com', "nick": 'Oliveira', "passwd": 'PizzaTemAnanás?9173', "nib": None, "role": "Admin"},
-        {"fname": 'João', "lname": 'Vieira', "email": 'joaopvieira@ua.pt', "nick": 'JPNV', "passwd": 'password50458', "nib": 1, "role": "Customer"},
-        {"fname": 'Miguel', "lname": 'Silva', "email": 'miguel.silva@gmail.com', "nick": 'MiguelSilva', "passwd": 'Querty1234', "nib": 2, "role": "Customer"},
-        {"fname": 'Ana', "lname": 'Ferreira', "email": 'anaferreira96@gmail.com', "nick": 'Ferrero', "passwd": 'AsDf1996', "nib": 3, "role": "Customer"},
-        {"fname": 'Raul', "lname": 'Ribeiro', "email": 'raul_rib15@gmail.com', "nick": 'Guillette', "passwd": 'TheBestAM@nCanGET8163=!', "nib": 4, "role": "Customer"},
-        {"fname": 'André', "lname": 'Pereira', "email": 'pereirandre84@ua.pt', "nick": 'Pereirinha', "passwd": 'FuiA0J#rd1md@C3l3ste1973', "nib": 5, "role": "Customer"},
+        {"fname": 'João', "lname": 'Vieira', "email": 'joaopvieira@ua.pt', "nick": 'JPNV', "passwd": 'password50458', "nib": 1, "role": "User"},
+        {"fname": 'Miguel', "lname": 'Silva', "email": 'miguel.silva@gmail.com', "nick": 'MiguelSilva', "passwd": 'Querty1234', "nib": 2, "role": "User"},
+        {"fname": 'Ana', "lname": 'Ferreira', "email": 'anaferreira96@gmail.com', "nick": 'Ferrero', "passwd": 'AsDf1996', "nib": 3, "role": "User"},
+        {"fname": 'Raul', "lname": 'Ribeiro', "email": 'raul_rib15@gmail.com', "nick": 'Guillette', "passwd": 'TheBestAM@nCanGET8163=!', "nib": 4, "role": "User"},
+        {"fname": 'André', "lname": 'Pereira', "email": 'pereirandre84@ua.pt', "nick": 'Pereirinha', "passwd": 'FuiA0J#rd1md@C3l3ste1973', "nib": 5, "role": "User"},
     ]
     
     purchases_data = [

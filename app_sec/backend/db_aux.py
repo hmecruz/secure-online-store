@@ -18,8 +18,8 @@ def connect_db():
     cur = con.cursor()
     return con, cur
 #
-# ----- FUNCTION new_customer:
-def new_customer(session, fname, lname, email, nick, passwd, confirm):
+# ----- FUNCTION new_user:
+def new_user(session, fname, lname, email, nick, passwd, confirm):
     if passwd != confirm:
         error = "Passwords do not match."
         return False, error
@@ -29,13 +29,13 @@ def new_customer(session, fname, lname, email, nick, passwd, confirm):
         error = "Email or nickname is already in use."
         return False, error
 
-    customer = User(fname=fname, lname=lname, email=email, nick=nick, passwd=passwd)
-    session.add(customer)
+    user = User(fname=fname, lname=lname, email=email, nick=nick, passwd=passwd)
+    session.add(user)
     session.commit()
     return True, "Registration complete!"
 #
-# -----  FUNCTION login_customer:
-def login_customer(session, email, passwd):
+# -----  FUNCTION login_user:
+def login_user(session, email, passwd):
     user = session.query(user).filter_by(email=email).first()
     if user and user.passwd == passwd:
         login_msg = "Welcome!"

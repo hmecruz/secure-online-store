@@ -19,7 +19,7 @@ Base = declarative_base()
 # -----                                                                           ----- #
 
 class User(Base):
-	__tablename__ = "customers"
+	__tablename__ = "users"
 
 	user_id = Column(Integer, primary_key=True)
 	fname   = Column(String(32), nullable=False)
@@ -58,7 +58,7 @@ class User(Base):
 class Address(Base):
 	__tablename__ = "addresses"
 
-	user_id  = Column(Integer, ForeignKey("customers.user_id"), primary_key=True)
+	user_id  = Column(Integer, ForeignKey("users.user_id"), primary_key=True)
 	addr     = Column(String(128), nullable=False)
 	door     = Column(String(8), nullable=False)
 	floor    = Column(String(8))
@@ -76,7 +76,7 @@ class Address(Base):
 
     # Constraints:
 	__table_args__ = (
-        ForeignKeyConstraint(["user_id"], ["customers.user_id"], name="fk_address_customer"),
+        ForeignKeyConstraint(["user_id"], ["users.user_id"], name="fk_address_user"),
     )
 
     # Print funct:
@@ -87,15 +87,15 @@ class Address(Base):
 # ------------------------------------------------------------------------------------- #
 # ----------------- TABLE: CUSTOMER ITEMS --------------------------------------------- #
 # -----                                                                           ----- #
-class CustomerItem(Base):
-	__tablename__ = "customer_items"
+class UserItem(Base):
+	__tablename__ = "user_items"
 
 	item_id     = Column(Integer, primary_key=True)
-	user_id     = Column(Integer, ForeignKey("customers.user_id"), nullable=False)
+	user_id     = Column(Integer, ForeignKey("users.user_id"), nullable=False)
 	product_id  = Column(Integer, ForeignKey("products.id"), nullable=False)
 	quantity    = Column(Integer, nullable=False)
 	
-	# Customer Items Constructor:
+	# User Items Constructor:
 	def __init__(self, user_id, product_id, quantity):
 			self.user_id = user_id
 			self.product_id = product_id
@@ -105,13 +105,13 @@ class CustomerItem(Base):
 	__table_args__ = (
 		ForeignKeyConstraint(
 			["user_id"],
-			["customers.user_id"],
-			name="fk_customer_item_customer",
+			["users.user_id"],
+			name="fk_user_item_user",
 		),
 		ForeignKeyConstraint(
 			["product_id"],
 			["products.id"],
-			name="fk_customer_item_product",
+			name="fk_user_item_product",
 		),
 	)
 
@@ -126,7 +126,7 @@ class Cart(Base):
 	__tablename__ = "carts"
 
 	cart_id     = Column(Integer, primary_key=True)
-	user_id     = Column(Integer, ForeignKey("customers.user_id"), nullable=False)
+	user_id     = Column(Integer, ForeignKey("users.user_id"), nullable=False)
 	total_cost  = Column(DECIMAL, nullable=False)
 	in_cart     = Column(BINARY, nullable=False)
 
@@ -140,8 +140,8 @@ class Cart(Base):
 	__table_args__ = (
 		ForeignKeyConstraint(
 			["user_id"],
-			["customers.user_id"],
-			name="fk_customer_cart",
+			["users.user_id"],
+			name="fk_user_cart",
 		),
 	)
 
@@ -187,7 +187,7 @@ class SafeCart(Base):
 
 	safe_id = Column(Integer, primary_key=True)
 	cart_id = Column(Integer, ForeignKey("carts.cart_id"), nullable=False)
-	user_id = Column(Integer, ForeignKey("customers.user_id"), nullable=False)
+	user_id = Column(Integer, ForeignKey("users.user_id"), nullable=False)
 	total_cost = Column(DECIMAL, nullable=False)
 	in_safecart = Column(BINARY, nullable=False)
 
@@ -207,8 +207,8 @@ class SafeCart(Base):
 		),
 		ForeignKeyConstraint(
 			["user_id"],
-			["customers.user_id"],
-			name="fk_safecart_customer",
+			["users.user_id"],
+			name="fk_safecart_user",
 		),
 	)
 	
@@ -253,7 +253,7 @@ class Purchase(Base):
 	__tablename__ = "purchases"
 
 	purch_id = Column(Integer, primary_key=True)
-	user_id = Column(Integer, ForeignKey("customers.user_id"), nullable=False)
+	user_id = Column(Integer, ForeignKey("users.user_id"), nullable=False)
 	purch_date = Column(Date, nullable=False)
 
 	# Purchases Constructor:
@@ -265,8 +265,8 @@ class Purchase(Base):
 	__table_args__ = (
 		ForeignKeyConstraint(
 			["user_id"],
-			["customers.user_id"],
-			name="fk_purchase_customer",
+			["users.user_id"],
+			name="fk_purchase_user",
 		),
 	)
 
@@ -320,7 +320,7 @@ class Wishlist(Base):
 	__tablename__ = "wishlists"
 
 	wish_id = Column(Integer, primary_key=True)
-	user_id = Column(Integer, ForeignKey("customers.user_id"), nullable=False)
+	user_id = Column(Integer, ForeignKey("users.user_id"), nullable=False)
 	total_cost = Column(DECIMAL, nullable=False)
 	in_wishlist = Column(BINARY, nullable=False)
 
@@ -334,8 +334,8 @@ class Wishlist(Base):
 	__table_args__ = (
 		ForeignKeyConstraint(
 			["user_id"],
-			["customers.user_id"],
-			name="fk_wishlist_customer",
+			["users.user_id"],
+			name="fk_wishlist_user",
 		),
 	)
 
@@ -409,7 +409,7 @@ class ProductRatings(Base):
 
 	rating_id = Column(Integer, primary_key=True)
 	product_id = Column(Integer, ForeignKey("products.id"), nullable=False)
-	user_id = Column(Integer, ForeignKey("customers.user_id"), nullable=False)
+	user_id = Column(Integer, ForeignKey("users.user_id"), nullable=False)
 	rating = Column(Integer)
 	comment = Column(Text)
 	timestamp = Column(TIMESTAMP)
@@ -431,8 +431,8 @@ class ProductRatings(Base):
 		),
 		ForeignKeyConstraint(
 			["user_id"],
-			["customers.user_id"],
-			name="fk_product_rating_customer",
+			["users.user_id"],
+			name="fk_product_rating_user",
 		),
 	)
 
@@ -450,7 +450,7 @@ class ProductComment(Base):
 
 	comment_id = Column(Integer, primary_key=True)
 	product_id = Column(Integer, ForeignKey("products.id"), nullable=False)
-	user_id = Column(Integer, ForeignKey("customers.user_id"), nullable=False)
+	user_id = Column(Integer, ForeignKey("users.user_id"), nullable=False)
 	comment = Column(Text)
 	timestamp = Column(TIMESTAMP)
 
@@ -470,8 +470,8 @@ class ProductComment(Base):
 		),
 		ForeignKeyConstraint(
 			["user_id"],
-			["customers.user_id"],
-			name="fk_product_comment_customer",
+			["users.user_id"],
+			name="fk_product_comment_user",
 		),
 	)
 
