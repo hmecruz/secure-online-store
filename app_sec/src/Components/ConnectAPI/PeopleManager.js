@@ -22,7 +22,8 @@ export async function logPerson(newPerson) {
         }
     })).json()
 
-    return res
+    console.log(res)
+    //return res
 }
 
 export async function regPerson(newPerson) {

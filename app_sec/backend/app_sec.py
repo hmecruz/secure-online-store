@@ -58,8 +58,10 @@ def signup():
 #@limiter.limit("20/day") 
 def login():
     if request.method == 'POST':
-        email = bleach.clean(request.form['email'], strip=True)
-        password = bleach.clean(request.form['password'], strip=True)
+        data = request.json
+        email = bleach.clean(data['Email'], strip=True)
+        #email = bleach.clean(request.form['email'], strip=True)
+        password = bleach.clean(data['Password'], strip=True)
 
         user = db_session.query(User).filter_by(email=email).first()
         
@@ -70,10 +72,7 @@ def login():
             return redirect('/dashboard')
         else:
             db_session.commit()
-            flash("Login failed. Please check your credentials again!", 'ERROR')
-
-
-    return render_template('login.html')
+            return jsonify(0)
 
 @app.route('/change_password', methods=['POST'])
 def change_password():
