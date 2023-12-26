@@ -311,7 +311,8 @@ def get_items():
             'category': product.category,
             'price': product.price,
             'stock': product.stock,
-            'meadrating': float(product.meadrating) 
+            'meadrating': float(product.meadrating), 
+            'imagePath': product.imagePath
         }
         products_list.append(product_dict)
     return jsonify(products_list)
