@@ -3,7 +3,7 @@ from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker
 from werkzeug.security import check_password_hash
-from db_tables import PurchasedItem, User, Cart, Address, Product, ProductRatings
+from db_tables import PurchasedItem, User, Cart, Address, Product, ProductRatings, CartItems
 import os
 import bcrypt
 from  db_aux import add_product, change_product, rate_comment_product 
@@ -24,9 +24,11 @@ db_session = Session()
 
 # Routes
 
+# Route: Signup
 @app.route('/signup', methods=['GET', 'POST'])
 def signup():
     if request.method == 'POST':
+        # Get Data From Frontend
         data = request.json
         fname = bleach.clean(data['FName'], strip=True)
         lname = bleach.clean(data['LName'], strip=True)
@@ -35,37 +37,40 @@ def signup():
         password = bleach.clean(data['Password'], strip=True)
         nib = data['Nif']
 
-        
+        # Check if user already exists
         existing_user = db_session.query(User).filter_by(email=email).first()
         if existing_user:
             return jsonify(False)
         else:
-            # Hash de passwords!!! :)
-            hashed_password = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt(rounds=16))
+            # Create User if It Doesn't Exist
+            hashed_password = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt(rounds=16)) #Hash Password
             user = User(fname=fname, lname=lname, email=email, nick=nick, passwd=hashed_password, nib=nib, role="User")
             db_session.add(user)
             db_session.commit()
             return jsonify(True)
 
 
+# Route: Login
 @app.route('/login', methods=['GET', 'POST'])
+
+# Limit Route Calls: 5 requests per hour, 20 requests per day
 @limiter.limit("5/hour")
 @limiter.limit("20/day") 
 def login():
     if request.method == 'POST':
+        # Get Data From Frontend
         data = request.json
         email = bleach.clean(data['Email'], strip=True)
         password = bleach.clean(data['Password'], strip=True).encode('utf-8')
 
+        # Check if user exists
         user = db_session.query(User).filter_by(email=email).first()
-        
+
+        # Check if password is correct    
         if user and bcrypt.checkpw(password, user.passwd):
-            session['user_id'] = user.user_id
-            user.failed_login_attempts = 0
-            return jsonify(1)
+            return jsonify(1) # 1 = Login Successful
         else:
-            db_session.commit()
-            return jsonify(0)
+            return jsonify(0) # 0 = Login Failed
 
 @app.route('/change_password', methods=['POST'])
 def change_password():
@@ -120,24 +125,30 @@ def mecart():
     if '%40' in email:
         email = email.replace('%40', '@')
 
-    print(email)
-
+    # Get User
     user = db_session.query(User).filter_by(email=email).first()
-
     if user:
+        # Get User Cart
         user_cart = db_session.query(Cart).filter_by(user_id=user.user_id).first()
 
+        # Get all products and create empty cart
+        items = db_session.query(Product).all()
+        cart_items = []
+        for item in items:
+            cart_items.append(0)
+
+        # If user has a cart, get the items in it
         if user_cart:
-            cart_data = {
-                "cart_id": user_cart.cart_id,
-                "total_cost": user_cart.total_cost,
-                "in_cart": user_cart.in_cart
-            }
-            return jsonify(cart_data)
+            items_in_cart = db_session.query(CartItems).filter_by(cart_id=user_cart.cart_id).all()
+            for item in items_in_cart:
+                cart_items[item.product_id - 1] = item.quantity
+            return jsonify(cart_items)
         else:
-            return jsonify({"error": "User has no cart."})
-    else:
-        return jsonify({"error": "User not found."})
+            # If user has no cart, create a new one
+            cart = Cart(user_id=user.user_id, total_cost=0, in_cart=b'\x00')
+            db_session.add(cart)
+            db_session.commit()
+            return jsonify(cart_items)
     
 
 @app.route('/meaddr', methods=['POST'])

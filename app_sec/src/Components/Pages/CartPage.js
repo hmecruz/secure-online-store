@@ -27,6 +27,7 @@ function CartPage() {
         let amount = 0
         for(const item of itemList){
             amount = amount + (cart[item.Id] * item.Price)
+            console.log(amount)
         }
         setAmount(amount.toFixed(2)) 
     }, [itemList, cart])

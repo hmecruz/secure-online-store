@@ -33,6 +33,7 @@ function LoginPage() {
           secure: true,
         });
         getCartPerson(email).then(function (result) {
+          console.log(result);
           window.localStorage.setItem("detitalismoh", JSON.stringify(result));
         });
         navigatetoHome();
