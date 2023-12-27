@@ -27,30 +27,25 @@ db_session = Session()
 @app.route('/signup', methods=['GET', 'POST'])
 def signup():
     if request.method == 'POST':
-        fname = bleach.clean(request.form['fname'], strip=True)
-        lname = bleach.clean(request.form['lname'], strip=True)
-        email = bleach.clean(request.form['email'], strip=True)
-        nick = bleach.clean(request.form['nick'], strip=True)
-        password = bleach.clean(request.form['password'], strip=True)
-        confirm = bleach.clean(request.form['confirm'], strip=True)
-        nib = bleach.clean(request.form['nib'], strip=True)
+        data = request.json
+        fname = bleach.clean(data['FName'], strip=True)
+        lname = bleach.clean(data['LName'], strip=True)
+        email = bleach.clean(data['Email'], strip=True)
+        nick = bleach.clean(data['Email'], strip=True)
+        password = bleach.clean(data['Password'], strip=True)
+        nib = data['Nif']
 
-        if password != confirm:
-            flash("Passwords do not match.", 'error')
+        
+        existing_user = db_session.query(User).filter_by(email=email).first()
+        if existing_user:
+            return jsonify(False)
         else:
-            existing_user = db_session.query(User).filter_by(email=email).first()
-            if existing_user:
-                flash("Email or nickname is already in use.", 'error')
-            else:
-                # Hash de passwords!!! :)
-                hashed_password = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt(rounds=16))
-                user = User(fname=fname, lname=lname, email=email, nick=nick, passwd=hashed_password, nib=nib, role="User")
-                db_session.add(user)
-                db_session.commit()
-                flash("Registration complete!", 'SUCESS')
-                return redirect('/login')
-
-    return render_template('signup.html')
+            # Hash de passwords!!! :)
+            hashed_password = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt(rounds=16))
+            user = User(fname=fname, lname=lname, email=email, nick=nick, passwd=hashed_password, nib=nib, role="User")
+            db_session.add(user)
+            db_session.commit()
+            return jsonify(True)
 
 
 @app.route('/login', methods=['GET', 'POST'])

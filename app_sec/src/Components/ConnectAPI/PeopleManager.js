@@ -26,7 +26,7 @@ export async function logPerson(newPerson) {
 }
 
 export async function regPerson(newPerson) {
-    const res = await( await fetch('/register', {
+    const res = await( await fetch('/signup', {
         method: "POST",
         body: JSON.stringify(newPerson),
         headers: {

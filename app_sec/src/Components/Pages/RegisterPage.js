@@ -13,11 +13,22 @@ function RegisterPage() {
   const [confpassword, setConfPassword] = useState("");
   const [firsterror, setfirtError] = useState(false);
   const [secerror, setsecError] = useState(false);
+  const [passerror, setPassError] = useState(false);
+  const [emailerror, setEmailError] = useState(false);
   const [res, setRes] = useState(false);
   const [f, setf] = useState(0);
   const navigate = useNavigate();
 
   useEffect(() => {
+    const minLength = 8;
+    const hasUppercase = /[A-Z]/.test(password);
+    const hasLowercase = /[a-z]/.test(password);
+    const hasNumber = /[0-9]/.test(password);
+    if (password.length >= minLength && hasUppercase && hasLowercase && hasNumber || password.length < 1) {
+      setPassError(false);
+    }else{
+      setPassError(true);
+    }
     if (password === "" || confpassword === "") {
       setfirtError(false);
     } else {
@@ -30,55 +41,42 @@ function RegisterPage() {
     }
   }, [password, confpassword]);
 
+useEffect(() => {
+
+  if(!email.includes("@") && email.length > 0){
+    setEmailError(true);
+  }else{
+    setEmailError(false);
+  }
+
+}, [email])
+
   useEffect(() => {
     if (f === 0) {
       setf(1);
     } else {
       if (res === true) {
         navigate("/Login");
-      } else {
-        setsecError(true);
       }
     }
   }, [res, f, navigate])
 
   const handleSubmit = () => {
-    if (!passwordRequirements(password)) {
-      //!: CWE 521
-      //setPassError(true);
-      return;
-    }
-    if (!isValidInput(Fname, Lname, email, password)) {
-      //!: CWE 472
-      return;
-    }
+    
     regentry.FName = Fname;
     regentry.LName = Lname;
     regentry.Email = email;
-    if (firsterror === false) {
+    if (firsterror === false && passerror === false && emailerror === false) {
       regPerson(regentry).then(function (result) {
-        setRes(result);
+        if (result === true) {
+          navigate("/Login");
+        }else{
+          setsecError(true);
+        }
       });
     }
   };
-  //!: CWE 521
-  const passwordRequirements = (password) => {
-    const minLength = 8;
-    const hasUppercase = /[A-Z]/.test(password);
-    const hasLowercase = /[a-z]/.test(password);
-    const hasNumber = /[0-9]/.test(password);
-    return (
-      password.length >= minLength && hasUppercase && hasLowercase && hasNumber
-    );
-  };
-  const isValidInput = (Fname, Lname, email, password) => {
-    return (
-      Fname.length > 0 &&
-      Lname.length > 0 &&
-      email.includes("@") &&
-      password.length >= 8
-    );
-  };
+  
 
   /************ Main Function ************/
   //!: CWE 549- substitui o type="text" para type="password"
@@ -150,6 +148,8 @@ function RegisterPage() {
           <button className="reg-btn" onClick={handleSubmit}>
             REGISTER
           </button>
+          {emailerror && <p className="errorp"> Not a Valid Email</p>}
+          {passerror && <p className="errorp"> Passwords Doesn't Fullfil Requiremets</p>}
           {firsterror && <p className="errorp"> Passwords Don't Match</p>}
           {secerror && <p className="errorp"> User Already Exists</p>}
           <p className="signUp-Q">
