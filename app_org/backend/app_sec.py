@@ -7,12 +7,12 @@ from db_tables import PurchasedItem, User, Cart, Address, Product, ProductRating
 import os
 import bcrypt
 from  db_aux import add_product, change_product, rate_comment_product 
-import bleach # Sanitize users input
-#!: CWE 307-1 (vai ser preciso pip install Flask-Limiter)
-#from flask_limiter import limiter
+import bleach
+from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 
 app = Flask(__name__)
+limiter = Limiter(app)
 app.config['SECRET_KEY'] = 'x@7A^c1W#p4P!k9M6kL7i1L5bS3zD0'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///DOSG26_SEC.db'
 db = SQLAlchemy(app)
@@ -27,53 +27,45 @@ db_session = Session()
 @app.route('/signup', methods=['GET', 'POST'])
 def signup():
     if request.method == 'POST':
-        fname = bleach.clean(request.form['fname'], strip=True)
-        lname = bleach.clean(request.form['lname'], strip=True)
-        email = bleach.clean(request.form['email'], strip=True)
-        nick = bleach.clean(request.form['nick'], strip=True)
-        password = bleach.clean(request.form['password'], strip=True)
-        confirm = bleach.clean(request.form['confirm'], strip=True)
-        nib = bleach.clean(request.form['nib'], strip=True)
+        data = request.json
+        fname = bleach.clean(data['FName'], strip=True)
+        lname = bleach.clean(data['LName'], strip=True)
+        email = bleach.clean(data['Email'], strip=True)
+        nick = bleach.clean(data['Email'], strip=True)
+        password = bleach.clean(data['Password'], strip=True)
+        nib = data['Nif']
 
-        if password != confirm:
-            flash("Passwords do not match.", 'error')
+        
+        existing_user = db_session.query(User).filter_by(email=email).first()
+        if existing_user:
+            return jsonify(False)
         else:
-            existing_user = db_session.query(User).filter_by(email=email).first()
-            if existing_user:
-                flash("Email or nickname is already in use.", 'error')
-            else:
-                # Hash de passwords!!! :)
-                hashed_password = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt(rounds=16))
-                user = User(fname=fname, lname=lname, email=email, nick=nick, passwd=hashed_password, nib=nib, role="User")
-                db_session.add(user)
-                db_session.commit()
-                flash("Registration complete!", 'SUCESS')
-                return redirect('/login')
-
-    return render_template('signup.html')
+            # Hash de passwords!!! :)
+            hashed_password = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt(rounds=16))
+            user = User(fname=fname, lname=lname, email=email, nick=nick, passwd=hashed_password, nib=nib, role="User")
+            db_session.add(user)
+            db_session.commit()
+            return jsonify(True)
 
 
 @app.route('/login', methods=['GET', 'POST'])
-#@limiter.limit("5/hour")
-#@limiter.limit("20/day") 
+@limiter.limit("5/hour")
+@limiter.limit("20/day") 
 def login():
     if request.method == 'POST':
-        email = bleach.clean(request.form['email'], strip=True)
-        password = bleach.clean(request.form['password'], strip=True)
+        data = request.json
+        email = bleach.clean(data['Email'], strip=True)
+        password = bleach.clean(data['Password'], strip=True).encode('utf-8')
 
         user = db_session.query(User).filter_by(email=email).first()
         
-        if user and check_password_hash(user.passwd, password):
+        if user and bcrypt.checkpw(password, user.passwd):
             session['user_id'] = user.user_id
             user.failed_login_attempts = 0
-            flash("You have logged in successfully!", 'SUCESS')
-            return redirect('/dashboard')
+            return jsonify(1)
         else:
             db_session.commit()
-            flash("Login failed. Please check your credentials again!", 'ERROR')
-
-
-    return render_template('login.html')
+            return jsonify(0)
 
 @app.route('/change_password', methods=['POST'])
 def change_password():
@@ -123,9 +115,12 @@ def logout():
 def mecart():
 
     # Extract necessary data from the request
-    email = bleach.clean(request.form['email'], strip=True)
+    data = request.json
+    email = bleach.clean(data, strip=True)
     if '%40' in email:
         email = email.replace('%40', '@')
+
+    print(email)
 
     user = db_session.query(User).filter_by(email=email).first()
 
@@ -311,7 +306,8 @@ def get_items():
             'category': product.category,
             'price': product.price,
             'stock': product.stock,
-            'meadrating': float(product.meadrating) 
+            'meadrating': float(product.meadrating), 
+            'imagePath': product.imagePath
         }
         products_list.append(product_dict)
     return jsonify(products_list)

@@ -386,15 +386,17 @@ class Product(Base):
 	price = Column(Integer, nullable=False)
 	stock = Column(Integer, nullable=False)
 	meadrating = Column(DECIMAL)
+	imagePath = Column(String(32))
 	
 	# Product Constructor:
-	def __init__(self, title, descrip, category, price, stock, meadrating):
+	def __init__(self, title, descrip, category, price, stock, meadrating, imagePath):
 		self.title = title
 		self.descrip = descrip
 		self.category = category
 		self.price = price
 		self.stock = stock
 		self.meadrating = meadrating
+		self.imagePath = imagePath
 
 	# Print funct:
 	def __repr__ (self):
