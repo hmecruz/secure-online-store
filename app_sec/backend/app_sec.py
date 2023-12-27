@@ -7,12 +7,12 @@ from db_tables import PurchasedItem, User, Cart, Address, Product, ProductRating
 import os
 import bcrypt
 from  db_aux import add_product, change_product, rate_comment_product 
-import bleach # Sanitize users input
-#!: CWE 307-1 (vai ser preciso pip install Flask-Limiter)
-#from flask_limiter import limiter
+import bleach
+from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 
 app = Flask(__name__)
+limiter = Limiter(app)
 app.config['SECRET_KEY'] = 'x@7A^c1W#p4P!k9M6kL7i1L5bS3zD0'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///DOSG26_SEC.db'
 db = SQLAlchemy(app)
@@ -54,18 +54,17 @@ def signup():
 
 
 @app.route('/login', methods=['GET', 'POST'])
-#@limiter.limit("5/hour")
-#@limiter.limit("20/day") 
+@limiter.limit("5/hour")
+@limiter.limit("20/day") 
 def login():
     if request.method == 'POST':
         data = request.json
         email = bleach.clean(data['Email'], strip=True)
-        #email = bleach.clean(request.form['email'], strip=True)
-        password = bleach.clean(data['Password'], strip=True)
+        password = bleach.clean(data['Password'], strip=True).encode('utf-8')
 
         user = db_session.query(User).filter_by(email=email).first()
         
-        if user and check_password_hash(user.passwd, password):
+        if user and bcrypt.checkpw(password, user.passwd):
             session['user_id'] = user.user_id
             user.failed_login_attempts = 0
             flash("You have logged in successfully!", 'SUCESS')
