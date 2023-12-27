@@ -67,8 +67,7 @@ def login():
         if user and bcrypt.checkpw(password, user.passwd):
             session['user_id'] = user.user_id
             user.failed_login_attempts = 0
-            flash("You have logged in successfully!", 'SUCESS')
-            return redirect('/dashboard')
+            return jsonify(1)
         else:
             db_session.commit()
             return jsonify(0)
@@ -121,9 +120,12 @@ def logout():
 def mecart():
 
     # Extract necessary data from the request
-    email = bleach.clean(request.form['email'], strip=True)
+    data = request.json
+    email = bleach.clean(data, strip=True)
     if '%40' in email:
         email = email.replace('%40', '@')
+
+    print(email)
 
     user = db_session.query(User).filter_by(email=email).first()
 

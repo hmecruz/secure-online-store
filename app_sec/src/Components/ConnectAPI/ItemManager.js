@@ -5,14 +5,12 @@ export async function getItems(){
     const ditems = await (await fetch('/Items')).json()
     
     for (const item of ditems) {
-        console.log(item.id)
         obj = {Id: item.id, ProductName: item.title, ProductDescription: item.descrip, Category: item.category, ImagePath: item.imagePath, Price: item.price, Stock: item.stock}
         if(obj.ImagePath !== undefined){
             ItemList.push(obj)
         }
     }
     
-    console.log(ItemList)
     return ItemList
     
 }
