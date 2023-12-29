@@ -3,6 +3,7 @@ import Cookies from 'universal-cookie'
 import '../../App.css'
 import './LoginPage.css'
 import { Link, useNavigate } from 'react-router-dom'
+import { jwtDecode } from "jwt-decode";
 import { getCartPerson, logPerson, logentry } from '../ConnectAPI/PeopleManager'
 
 function LoginPage() {
@@ -46,6 +47,31 @@ function LoginPage() {
       }
     }
   }, [logentry.Email, logentry.Password, bResult]); //!: CWE 472
+
+  const [ user, setUser ] = useState({});
+
+  function handleCallbackResponse(response) {
+    console.log("Enconded JWT ID token: " + response.credential);
+    var userObject = jwtDecode(response.credential);
+    console.log(userObject);
+    setUser(userObject);
+    document.getElementById("signInDiv").hidden = true;
+
+  }
+
+  useEffect(() => {
+    /* global google */ 
+    google.accounts.id.initialize({
+      client_id: "933478365143-rff11v0iq4vls8ouobltdou7b7mlbdfb.apps.googleusercontent.com",
+      callback: handleCallbackResponse
+    });
+
+    google.accounts.id.renderButton(
+      document.getElementById("signInDiv"),
+      { theme: "outline", size: "large" }
+    )
+
+  }, []);
 
   const handleSubmit = () => {
     logentry.Email = email;
