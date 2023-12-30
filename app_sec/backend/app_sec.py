@@ -11,6 +11,9 @@ import bleach
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 
+from google.oauth2 import id_token
+from google.auth.transport import requests
+
 app = Flask(__name__)
 limiter = Limiter(app)
 app.config['SECRET_KEY'] = 'x@7A^c1W#p4P!k9M6kL7i1L5bS3zD0'
@@ -49,6 +52,39 @@ def signup():
             db_session.commit()
             return jsonify(True)
 
+
+# Route: Login through Google
+@app.route('/login_google', methods=['GET', 'POST'])
+
+# Limit Route Calls: 5 requests per hour, 20 requests per day
+@limiter.limit("5/hour")
+@limiter.limit("20/day") 
+def login_google():
+    if request.method == 'POST':
+        # Get Data from Frontend
+        data = request.json # Token in Json format --> 'google_token': token
+        google_token = data['google_token']
+
+        # Verify the token using Google's token verification endpoint
+        id_info = verify_google_token(google_token)
+        if ~id_info: return jsonify(0) # Login Failed --> Token is Invalid
+
+        # Extract user information from the token
+        email = id_info['email']
+        name = id_info['name']
+
+        # Check if user exists
+        user = db_session.query(User).filter_by(email=email).first()
+
+        #Register in case user does not exist yet
+        if not user:
+            # Create a new user account if the user doesn't exist
+            user = User(fname=name, lname="", email=email, nick=name, passwd="", nib="", role="User")
+            db_session.add(user)
+            db_session.commit()
+
+        return jsonify(1) # Login and/or Register Sucessful
+        
 
 # Route: Login
 @app.route('/login', methods=['GET', 'POST'])
@@ -422,6 +458,28 @@ def check_role():
             return jsonify({'message': f"No user found with email {email}."})
     else:
         return jsonify({'error': 'Invalid request method.'})
+
+
+#########################################################################################
+# ----------------------------------- AUX Funtions ------------------------------------ #
+#########################################################################################
+# ------------------------------------------------------------------------------------- #
+# -----                                                                           ----- #
+
+# Add a new route for Google OAuth callback
+def verify_google_token(google_token):
+    CLIENT_ID = "933478365143-rff11v0iq4vls8ouobltdou7b7mlbdfb.apps.googleusercontent.com" 
+    try:
+
+        # Verify the token using Google's token verification endpoint
+        id_info = id_token.verify_oauth2_token(google_token, requests.Request(), CLIENT_ID)
+        
+        return id_info
+
+    except ValueError as e:
+        # Token is invalid
+        #f'Invalid token: {str(e)}'
+        return False
 
 if __name__ == "__main__":
     app.run(debug=True)
