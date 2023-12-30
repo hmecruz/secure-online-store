@@ -28,8 +28,6 @@
 \acro{sio}[SIO]{Segurança Informática e Nas Organizações} 
 \acro{cwe}[CWE]{Common Weakness Enumeration}
 \acro{asvs}[ASVS]{Application Security Verification Standard}
-\acro{cia}[CIA]{Confidenciality, Integrity and Availability}
-\acro{pc}[PC]{Personal Computer}
 \acro{www}[WWW]{World Wide Web}
 \end{acronym}
 
@@ -58,9 +56,21 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%CAPÍTULO 2: FUNCIONAMENTO PREVISTO 
 %
-\chapter{Titulo 2}
+\chapter{Auditoria}
 \label{chap.titulo 2}
 \pagenumbering{arabic}
+No seguimento do projecto foi efectuada uma Auditoria contituida por um conjunto de testes automáticos que foram executados pelos seguintes softwares:
+
+\begin{itemize}
+	\item \textbf{OWASP Zed Attack Proxy:} software para efectuar testes de segurança (código aberto) e encontrar vulnerabilidades de segurança em aplicações web durante as diversas fases de desenvolvimento. Fornece scanners automatizados e várias ferramentas para ajudar profissionais de segurança e desenvolvedores a identificar e lidar com problemas comuns de segurança em aplicações web. 
+	\item \textbf{Bandit:} 	security linter para código Python, ajuda a identificar problemas comuns de segurança em programas Python e permite encontrar possíveis vulnerabilidades e preocupações de segurança. Assim, analisa directamente o código backend e detecta vulnerabilidades e erros de "boas práticas"
+	\item \textbf{Synk:} plataforma de segurança que permite encontrar e corrigir vulnerabilidades em dependências de código aberto, suportando várias linguagens de programação, incluindo JavaScript e Python.
+
+	\item \textbf{... :}
+Aqui estão algumas características e aspectos importantes do Bandit:
+\end{itemize}
+
+
 
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -113,9 +123,10 @@
                 Contribuição & João Vieira & José Silva & Henrique Cruz & Luís Diogo  \\ 
                 \hline
         	    Produção de Relatório (LaTex)                           & 0~\% & 0~\% & 0~\% & 0~\% \\
-                Identificação ASVS            & 0~\% & 0~\% & 0~\% & 0~\% \\
-                Desenvolvimento ABC           & 0~\% & 0~\% & 0~\% & 0~\% \\
-                Desenvolvimento DEF           & 0~\% & 0~\% & 0~\% & 0~\% \\  
+			    Correcções de Projecto iniciais           				& 0~\% & 0~\% & 0~\% & 0~\% \\                
+                Identificação ASVS, Testes e Auditoria    				& 0~\% & 0~\% & 0~\% & 0~\% \\
+                Correcção de Vulnerabilidades           				& 0~\% & 0~\% & 0~\% & 0~\% \\
+                Implementação de Funcionalidades de Software          	& 0~\% & 0~\% & 0~\% & 0~\% \\  
             \hline
             \end{tabular}
             \label{tab.contribuições}
@@ -155,6 +166,11 @@ SQLAlchemy Website. |
 \bibitem{mitre}
 MITRE: A Community-Developed List of Software and Hardware Weakness Types. |
 \text{ https://cwe.mitre.org/index.html, acedido 04/10/2021.}
+
+
+\bibitem{mitre}
+OWASP: Open Web Application Security Project - Zed Attack Proxy. |
+\text{https://owasp.org/www-project-devsecops-guideline/latest/01b-Linting-Code, acedido a 27/12/2023}
 
 \end{thebibliography}
 \end{document}
