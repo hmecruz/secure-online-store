@@ -5,6 +5,8 @@ app_org/node_modules
 app_sec/node_modules
 /.pnp
 .pnp.js
+app_org/backend/__pycache__
+app_sec/backend/__pycache__
 
 # Environment
 app_org/backend/.venv

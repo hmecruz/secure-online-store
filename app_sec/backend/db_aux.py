@@ -8,7 +8,8 @@
 import os
 import sqlite3
 from db_tables import User, Product, ProductRatings, ProductComment
-
+import requests
+import hashlib
 #
 # ----- FUNCTION connect_db():
 def connect_db():
@@ -99,3 +100,22 @@ def change_product(session, product_id, new_title, new_description, new_category
     except Exception as e:
         return f"Error: {str(e)}"
     
+def handle_status_code(status_code):
+    return {
+        400: "Bad request — the account does not comply with an acceptable format",
+        401: "Unauthorised — either no API key was provided or it wasn't valid",
+        403: "Forbidden — no user agent has been specified in the request",
+        404: "Not found — the account could not be found and has therefore not been pwned",
+        429: "Too many requests — the rate limit has been exceeded",
+        503: "Service unavailable — usually returned by Cloudflare if the underlying service is not available",
+    }.get(status_code, f"Unexpected status code: {status_code}")
+def lookup_pwned_api_password(pwd):
+    sha1pwd = hashlib.sha1(pwd.encode('utf-8')).hexdigest().upper()
+    head, tail = sha1pwd[:5], sha1pwd[5:]
+    url = 'https://api.pwnedpasswords.com/range/' + head
+    res = requests.get(url)
+    if res.ok:
+        hashes = (line.split(':') for line in res.text.splitlines())
+        count = next((int(count) for t, count in hashes if t == tail), 0)	# faz a comparacao da tail com as tails da lista de hashes e conta-as
+        return sha1pwd, count
+    return handle_status_code(res.status_code)
