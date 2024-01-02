@@ -25,6 +25,18 @@ export async function logPerson(newPerson) {
     return res
 }
 
+export async function logGoogle(JWT) {
+    const res = await( await fetch('/login_google', {
+        method: "POST",
+        body: JSON.stringify(JWT),
+        headers: {
+            "content-type": "application/json"
+        }
+    })).json()
+
+    return res
+}
+
 export async function regPerson(newPerson) {
     const res = await( await fetch('/signup', {
         method: "POST",

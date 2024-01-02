@@ -4,7 +4,7 @@ import '../../App.css'
 import './LoginPage.css'
 import { Link, useNavigate } from 'react-router-dom'
 import { jwtDecode } from "jwt-decode";
-import { getCartPerson, logPerson, logentry } from '../ConnectAPI/PeopleManager'
+import { getCartPerson, logPerson, logentry, logGoogle } from '../ConnectAPI/PeopleManager'
 
 function LoginPage() {
   /************ Const Declaration ************/
@@ -18,6 +18,41 @@ function LoginPage() {
   const navigatetoHome = () => {
     navigate("/");
   };
+
+
+  const [ user, setUser ] = useState({});
+
+  function handleCallbackResponse(response) {
+    console.log("Received a response from google.accounts.id.initialize:");
+    console.log("Enconded JWT ID token: " + response.credential);
+    var userObject = jwtDecode(response.credential);
+    console.log(userObject.email);
+    setUser(userObject);
+    document.getElementById("signInDiv").hidden = true;
+    logGoogle(response.credential).then(function (result) {
+      console.log(result);
+    });
+
+  }
+
+  function handleSignOut(event){
+    setUser({});
+    document.getElementById("signInDiv").hidden = false;
+  }
+
+  useEffect(() => {
+    /* global google */ 
+    google.accounts.id.initialize({
+      client_id: "933478365143-rff11v0iq4vls8ouobltdou7b7mlbdfb.apps.googleusercontent.com",
+      callback: handleCallbackResponse
+    });
+
+    google.accounts.id.renderButton(
+      document.getElementById("signInDiv"),
+      { theme: "outline", size: "large" }
+    )
+
+  }, []);
 
   /************ Submit Login ************/
 
@@ -47,31 +82,6 @@ function LoginPage() {
       }
     }
   }, [logentry.Email, logentry.Password, bResult]); //!: CWE 472
-
-  const [ user, setUser ] = useState({});
-
-  function handleCallbackResponse(response) {
-    console.log("Enconded JWT ID token: " + response.credential);
-    var userObject = jwtDecode(response.credential);
-    console.log(userObject);
-    setUser(userObject);
-    document.getElementById("signInDiv").hidden = true;
-
-  }
-
-  useEffect(() => {
-    /* global google */ 
-    google.accounts.id.initialize({
-      client_id: "933478365143-rff11v0iq4vls8ouobltdou7b7mlbdfb.apps.googleusercontent.com",
-      callback: handleCallbackResponse
-    });
-
-    google.accounts.id.renderButton(
-      document.getElementById("signInDiv"),
-      { theme: "outline", size: "large" }
-    )
-
-  }, []);
 
   const handleSubmit = () => {
     logentry.Email = email;
@@ -129,6 +139,10 @@ return (
         <button className="login-btn" onClick={handleSubmit}>
           LOG IN
         </button>
+        <div id="signInDiv"></div>
+        { Object.keys(user).length !== 0 &&
+        <button onClick={(e) => handleSignOut(e)}>Sign Out</button>
+      }
         <p className="signUp-Q">
           Don't have an account? <Link to="/Register">Sign Up</Link>
         </p>

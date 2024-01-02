@@ -63,7 +63,8 @@ def login_google():
     if request.method == 'POST':
         # Get Data from Frontend
         data = request.json # Token in Json format --> 'google_token': token
-        google_token = data['google_token']
+        google_token = data
+        print(google_token)
 
         # Verify the token using Google's token verification endpoint
         id_info = verify_google_token(google_token)
