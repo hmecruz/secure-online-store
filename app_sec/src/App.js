@@ -6,6 +6,7 @@ import Footer from './Components/Base/Footer.js';
 import MainPage from './Components/Pages/MainPage.js';
 import FilteredPage from './Components/Pages/FilteredPage';
 import LoginPage from './Components/Pages/LoginPage.js';
+import LoginByGooglePage from './Components/Pages/LoginByGooglePage.js';
 import RegisterPage from './Components/Pages/RegisterPage.js';
 import CartPage from './Components/Pages/CartPage.js';
 import AccountPage from './Components/Pages/AccountPage.js';
@@ -42,6 +43,7 @@ function App() {
           <Route path='/Accessories' element={<FilteredPage Category="Accessories"/>} />
           <Route path='/Home' element={<FilteredPage Category="Home"/>} />
           <Route path='/Login' element={<LoginPage />} />
+          <Route path='/LoginByGoogle' element={<LoginByGooglePage />} />
           <Route path='/Register' element={<RegisterPage />} />
           <Route path='/Cart' element={<CartPage />} />
           <Route path='/Account' element={<AccountPage />} />
