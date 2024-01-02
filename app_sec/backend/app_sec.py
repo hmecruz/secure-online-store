@@ -61,33 +61,35 @@ def signup():
 @limiter.limit("20/day") 
 def login_google():
     if request.method == 'POST':
-        # Get Data from Frontend
-        data = request.json # Token in Json format --> 'google_token': token
-        google_token = data
-        print(google_token) # REMOVE THIS LATER!!!!!!!!!!!!!!!!!!!
+        try:
+            # Get Data from Frontend
+            data = request.json # Token in Json format --> 'google_token': token
+            google_token = data
+            print(google_token)
 
-        # Verify the token using Google's token verification endpoint
-        id_info = verify_google_token(google_token)
-        if id_info == False:
-            return jsonify(0) # Login Failed --> Token is Invalid
+            # Verify the token using Google's token verification endpoint
+            id_info = verify_google_token(google_token)
+            if not id_info: return jsonify(0) # Login Failed --> Token is Invalid
 
-        # Extract user information from the token
-        email = id_info['email']
-        name = id_info['name']
+            # Extract user information from the token
+            email = id_info['email']
+            name = id_info['name']
 
-        # Check if user exists
-        user = db_session.query(User).filter_by(email=email).first()
+            # Check if user exists
+            user = db_session.query(User).filter_by(email=email).first()
 
-        #Register in case user does not exist yet
-        if not user:
-            # Create a new user account if the user doesn't exist
-            user = User(fname=name, lname="", email=email, nick=name, passwd="", nib=0, role="User")
-            db_session.add(user)
-            db_session.commit()
+            #Register in case user does not exist yet
+            if not user:
+                # Create a new user account if the user doesn't exist
+                user = User(fname=name, lname="", email=email, nick=name, passwd="", nib=None, role="User")
+                db_session.add(user)
+                db_session.commit()
 
-        return jsonify(1) # Login and/or Register Sucessful
+            return jsonify(1) # Login and/or Register Sucessful
+
+        except ValueError as e:
+            return False, f'Invalid token: {str(e)}'
         
-
 # Route: Login
 @app.route('/login', methods=['GET', 'POST'])
 
