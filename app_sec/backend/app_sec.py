@@ -6,7 +6,7 @@ from werkzeug.security import check_password_hash
 from db_tables import PurchasedItem, User, Cart, Address, Product, ProductRatings, CartItems
 import os
 import bcrypt
-from  db_aux import add_product, change_product, rate_comment_product 
+from  db_aux import add_product, change_product, rate_comment_product, lookup_pwned_api_password
 import bleach
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
@@ -101,6 +101,8 @@ def login():
 
         # Check if user exists
         user = db_session.query(User).filter_by(email=email).first()
+        
+        pwned_count = lookup_pwned_api_password(password)   #int number of times found, none if error
 
         # Check if password is correct    
         if user and bcrypt.checkpw(password, user.passwd):
