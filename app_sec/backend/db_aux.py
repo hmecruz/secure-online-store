@@ -109,13 +109,18 @@ def handle_status_code(status_code):
         429: "Too many requests — the rate limit has been exceeded",
         503: "Service unavailable — usually returned by Cloudflare if the underlying service is not available",
     }.get(status_code, f"Unexpected status code: {status_code}")
-def lookup_pwned_api_password(pwd):
+def lookup_pwned_api_password(pwd):                                         #?: da return do numero de vezes que a password foi encontrada, 0 se nao foi encontrada, ou None se der erro
     sha1pwd = hashlib.sha1(pwd.encode('utf-8')).hexdigest().upper()
     head, tail = sha1pwd[:5], sha1pwd[5:]
     url = 'https://api.pwnedpasswords.com/range/' + head
     res = requests.get(url)
     if res.ok:
         hashes = (line.split(':') for line in res.text.splitlines())
-        count = next((int(count) for t, count in hashes if t == tail), 0)	# faz a comparacao da tail com as tails da lista de hashes e conta-as
-        return sha1pwd, count
-    return handle_status_code(res.status_code)
+        count = next((int(count) for t, count in hashes if t == tail), 0)    # faz a comparacao da tail com as tails da lista de hashes e conta-as
+        if count:
+            return count
+        else:
+            return 0
+    else:
+        print(handle_status_code(res.status_code))
+        return None
