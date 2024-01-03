@@ -1,5 +1,6 @@
 import React, {useEffect, useState} from 'react'
 import Cookies from 'universal-cookie'
+import PwnedPopup from "./PwnedPopup";
 import '../../App.css'
 import './LoginPage.css'
 import { Link, useNavigate } from 'react-router-dom'
@@ -14,9 +15,15 @@ function LoginPage() {
   const [invLogin1, setInvLogin1] = useState(false);
   const [invLogin2, setInvLogin2] = useState(false);
   const [bResult, setResult] = useState(9);
+  const [isOpen, setIsOpen] = useState(false);
+  const [count, setCount] = useState(0);
   const navigate = useNavigate();
   const navigatetoHome = () => {
     navigate("/");
+  };
+
+  const handleCloseModal = () => {
+    setIsOpen(false);
   };
 
   /************ Submit Login ************/
@@ -74,11 +81,15 @@ function LoginPage() {
   }, []);
 
   const handleSubmit = () => {
-    logentry.Email = email;
+    event.preventDefault();
     logentry.Password = password;
+    logentry.Email = email;
     logPerson(logentry).then(function (result) {
       setResult(result);
     });
+    //!: COMO EXEMPLO SO PARA TESTAR
+    setCount(5);
+    setIsOpen(true);
   };
   const isValidInput = (email, password) => {
     //!: CWE 472
@@ -134,6 +145,7 @@ return (
         </p>
       </section>
     </section>
+    <PwnedPopup isOpen={isOpen} onClose={handleCloseModal} count={count} />
   </section>
 );
 }

@@ -29,6 +29,7 @@ import Item8 from './Components/Pages/ItemPages/item8.js';
 import Item9 from './Components/Pages/ItemPages/item9.js';
 import Item10 from './Components/Pages/ItemPages/item10.js';
 import Item11 from './Components/Pages/ItemPages/item11.js';
+import ChangePassPage from "./Components/Pages/ChangePassPage.js";
 
 function App() {
 
@@ -37,35 +38,41 @@ function App() {
       <Router>
         <Navbar />
         <Routes>
-          <Route path='/' element={<MainPage />} />
-          <Route path='/Clothes' element={<FilteredPage Category="Clothes"/>} />
-          <Route path='/Accessories' element={<FilteredPage Category="Accessories"/>} />
-          <Route path='/Home' element={<FilteredPage Category="Home"/>} />
-          <Route path='/Login' element={<LoginPage />} />
-          <Route path='/Register' element={<RegisterPage />} />
-          <Route path='/Cart' element={<CartPage />} />
-          <Route path='/Account' element={<AccountPage />} />
-          <Route path='/PaymentOpt' element={<PaymentPage />} />
-          <Route path='/AddressLog' element={<AddressPage />} />
-          <Route path='/ResetPass' element={<PassPage />} />
-          <Route path='/Help' element={<HelpPage />} />
-          <Route path='/Checkout' element={<CheckoutPage />} />
-          <Route path='/Wishlist' element={<WishlistPage />} />
-          <Route path='/Recipt' element={<ReciptPage />} />
-          <Route path='/LastOrders' element={<LastOrderPage />} />
-          <Route path='/Item1' element={<Item1 />} />
-          <Route path='/Item2' element={<Item2 />} />
-          <Route path='/Item3' element={<Item3 />} />
-          <Route path='/Item4' element={<Item4 />} />
-          <Route path='/Item5' element={<Item5 />} />
-          <Route path='/Item6' element={<Item6 />} />
-          <Route path='/Item7' element={<Item7 />} />
-          <Route path='/Item8' element={<Item8 />} />
-          <Route path='/Item9' element={<Item9 />} />
-          <Route path='/Item10' element={<Item10 />} />
-          <Route path='/Item11' element={<Item11 />} />
-          <Route path='/Item0' element={<Item0 />} />
-
+          <Route path="/" element={<MainPage />} />
+          <Route
+            path="/Clothes"
+            element={<FilteredPage Category="Clothes" />}
+          />
+          <Route
+            path="/Accessories"
+            element={<FilteredPage Category="Accessories" />}
+          />
+          <Route path="/Home" element={<FilteredPage Category="Home" />} />
+          <Route path="/Login" element={<LoginPage />} />
+          <Route path="/Register" element={<RegisterPage />} />
+          <Route path="/Cart" element={<CartPage />} />
+          <Route path="/Account" element={<AccountPage />} />
+          <Route path="/PaymentOpt" element={<PaymentPage />} />
+          <Route path="/AddressLog" element={<AddressPage />} />
+          <Route path="/ResetPass" element={<PassPage />} />
+          <Route path="/Help" element={<HelpPage />} />
+          <Route path="/Checkout" element={<CheckoutPage />} />
+          <Route path="/Wishlist" element={<WishlistPage />} />
+          <Route path="/Recipt" element={<ReciptPage />} />
+          <Route path="/LastOrders" element={<LastOrderPage />} />
+          <Route path="/Item1" element={<Item1 />} />
+          <Route path="/Item2" element={<Item2 />} />
+          <Route path="/Item3" element={<Item3 />} />
+          <Route path="/Item4" element={<Item4 />} />
+          <Route path="/Item5" element={<Item5 />} />
+          <Route path="/Item6" element={<Item6 />} />
+          <Route path="/Item7" element={<Item7 />} />
+          <Route path="/Item8" element={<Item8 />} />
+          <Route path="/Item9" element={<Item9 />} />
+          <Route path="/Item10" element={<Item10 />} />
+          <Route path="/Item11" element={<Item11 />} />
+          <Route path="/Item0" element={<Item0 />} />
+          <Route path="/ChangePassPage" element={<ChangePassPage />} />
         </Routes>
         <Footer />
       </Router>
