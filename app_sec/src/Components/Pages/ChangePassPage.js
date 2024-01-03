@@ -56,10 +56,10 @@ function PassPage() {
                 <section className='acc-form-container'>
                     <form className='acc-form'>
                         <fieldset className="acc-form-group2">
-                            <input className="acc-form-input2" onChange={(e) => setOldPass(e.target.value)} type="text" name="phone" id="phone" placeholder='Old Password' />
+                            <input className="acc-form-input2" onChange={(e) => setOldPass(e.target.value)} type="password" name="phone" id="phone" placeholder='Old Password' />
                         </fieldset>
                         <fieldset className="acc-form-group2">
-                            <input className="acc-form-input2" onChange={(e) => setNewPass(e.target.value)} type="text" name="NIF" id="NIF" placeholder='New Password' />
+                            <input className="acc-form-input2" onChange={(e) => setNewPass(e.target.value)} type="password" name="NIF" id="NIF" placeholder='New Password' />
                         </fieldset>
                     </form>
                     <div className='acc-form-btn'>

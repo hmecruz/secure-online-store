@@ -27,7 +27,6 @@ function LoginByGooglePage() {
     setUser(userObject);
     document.getElementById("signInDiv").hidden = true;
     logGoogle(response.credential).then(function (result) {
-      console.log(result);
       if(result === 1) {
         navigatetoHome();
       }
@@ -70,6 +69,7 @@ return (
         <p className="slogan">Building the Future, One Byte at a Time</p>
       </section>
       <section className="login-form-container">
+        <h1 className="login-title">2nd Step</h1>
         <div id="signInDiv"></div>
         { Object.keys(user).length !== 0 &&
         <button onClick={(e) => handleSignOut(e)}>Sign Out</button>

@@ -75,6 +75,7 @@ return (
         <p className="slogan">Building the Future, One Byte at a Time</p>
       </section>
       <section className="login-form-container">
+        <h1 className="login-title">1st Step</h1>
         <form className="login-form" onSubmit={handleSubmit}>
           <fieldset className="form-group">
             <input
