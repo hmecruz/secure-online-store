@@ -1,4 +1,4 @@
-import React, {useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import '../../App.css'
 import './PaymentPage.css'
 import { Link } from 'react-router-dom'
@@ -8,7 +8,18 @@ function PassPage() {
 /************ Const Declaration ************/
     const [oldpass, setOldPass] = useState('');
     const [newpass, setNewPass] = useState('');
+    const [sucss, setSucss] = useState(9);
+    const [change, setChange] = useState(false);
    
+
+    useEffect(() => {
+        if(sucss === 1){
+            setChange(true)
+        }else if(sucss === 0){
+            setChange(false)
+            setSucss(0)
+        }
+    }, [sucss]);
 
     function handlepass(){
         let name = ""
@@ -23,7 +34,9 @@ function PassPage() {
         data[0] = name
         data[1] = oldpass
         data[2] = newpass
-        updatePass(data)
+        updatePass(data).then(function (result) {
+            setSucss(result)
+        });
     }
 
 
@@ -62,6 +75,7 @@ function PassPage() {
                             <input className="acc-form-input2" onChange={(e) => setNewPass(e.target.value)} type="password" name="NIF" id="NIF" placeholder='New Password' />
                         </fieldset>
                     </form>
+                    {change && <p className='acc-form-p'>Password Updated</p>}
                     <div className='acc-form-btn'>
                         <button className='acc-btn' onClick={() => handlepass()}>SAVE</button>
                     </div>

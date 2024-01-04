@@ -114,28 +114,25 @@ def login():
 
 @app.route('/change_password', methods=['POST'])
 def change_password():
-    if 'user_id' in session:
-        user_id = session['user_id']
-        if request.method == 'POST':
-            current_password = bleach.clean(request.form['current_password'], strip=True)
-            new_password = bleach.clean(request.form['new_password'], strip=True)
+    if request.method == 'POST':
+        data = request.json
+        email = bleach.clean(data[0], strip=True)
+        if '%40' in email:
+            email = email.replace('%40', '@')
+        current_password = bleach.clean(data[1], strip=True).encode('utf-8')
+        new_password = bleach.clean(data[2], strip=True)
 
-            user = db_session.query(User).filter_by(user_id=user_id).first()
+        user = db_session.query(User).filter_by(email=email).first()
+        print(user)
 
-            if not (user and check_password_hash(user.passwd, current_password)):
-                flash("Current password is incorrect!", 'error')
-                return redirect('/dashboard')
+        if user:
+            if bcrypt.checkpw(current_password, user.passwd):
+                hashed_password = bcrypt.hashpw(new_password.encode('utf-8'), bcrypt.gensalt(rounds=16))
+                user.passwd = hashed_password
+                db_session.commit()
+                return jsonify(1)
 
-            hashed_password = bcrypt.hashpw(new_password.encode('utf-8'), bcrypt.gensalt(rounds=16))
-            user.passwd = hashed_password
-            db_session.commit()
-
-            flash("Password changed successfully!", 'success')
-            return redirect('/dashboard')
-    else:
-        flash("You need to login first! ", 'error')
-        return redirect('/login')
-
+        return jsonify(0)
 
 @app.route('/dashboard')
 def dashboard():
