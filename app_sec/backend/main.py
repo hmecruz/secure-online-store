@@ -3,6 +3,7 @@ from sqlalchemy.orm import sessionmaker
 from db_tables import Base
 from db_inserts import insert_data
 import os
+from drop_schema import drop_tables
 
 def init_database(db_con_string):
     # CREATE THE ENGINE
@@ -23,6 +24,7 @@ if __name__ == "__main__":
     db_path = os.path.join(directory, 'DOSG26_SEC.db')
     db_con_string = f'sqlite:///{db_path}'
 
+    drop_tables(db_con_string)
     init_database(db_con_string)
     print("SUCCESS: Database tables created!")
 
