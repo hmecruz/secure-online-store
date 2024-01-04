@@ -4,6 +4,7 @@ import './RegisterPage.css'
 import { Link, useNavigate } from 'react-router-dom'
 import { regentry, regPerson } from '../ConnectAPI/PeopleManager';
 
+var zxcvbn = require("zxcvbn");
 function RegisterPage() {
   /************ Const Declaration ************/
   const [Fname, setFName] = useState("");
@@ -19,14 +20,31 @@ function RegisterPage() {
   const [f, setf] = useState(0);
   const navigate = useNavigate();
 
+  const [score, setScore] = useState("null");
+  const testStrengthPassword = (e) => {
+    if (e.target.value !== "") {
+      let pass = zxcvbn(e.target.value);
+      setScore(pass.score);
+    } else {
+      setScore("null");
+    }
+  };
   useEffect(() => {
-    const minLength = 8;
+    const minLength = 12;
+    const maxLength = 128;
     const hasUppercase = /[A-Z]/.test(password);
     const hasLowercase = /[a-z]/.test(password);
     const hasNumber = /[0-9]/.test(password);
-    if (password.length >= minLength && hasUppercase && hasLowercase && hasNumber || password.length < 1) {
+    if (
+      (password.length >= minLength &&
+        password.length >= maxLength &&
+        hasUppercase &&
+        hasLowercase &&
+        hasNumber) ||
+      password.length < 1
+    ) {
       setPassError(false);
-    }else{
+    } else {
       setPassError(true);
     }
     if (password === "" || confpassword === "") {
@@ -41,15 +59,13 @@ function RegisterPage() {
     }
   }, [password, confpassword]);
 
-useEffect(() => {
-
-  if(!email.includes("@") && email.length > 0){
-    setEmailError(true);
-  }else{
-    setEmailError(false);
-  }
-
-}, [email])
+  useEffect(() => {
+    if (!email.includes("@") && email.length > 0) {
+      setEmailError(true);
+    } else {
+      setEmailError(false);
+    }
+  }, [email]);
 
   useEffect(() => {
     if (f === 0) {
@@ -59,10 +75,9 @@ useEffect(() => {
         navigate("/Login");
       }
     }
-  }, [res, f, navigate])
+  }, [res, f, navigate]);
 
   const handleSubmit = () => {
-    
     regentry.FName = Fname;
     regentry.LName = Lname;
     regentry.Email = email;
@@ -70,13 +85,12 @@ useEffect(() => {
       regPerson(regentry).then(function (result) {
         if (result === true) {
           navigate("/Login");
-        }else{
+        } else {
           setsecError(true);
         }
       });
     }
   };
-  
 
   /************ Main Function ************/
   //!: CWE 549- substitui o type="text" para type="password"
@@ -126,13 +140,16 @@ useEffect(() => {
               <input
                 className="form-inputR"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={
+                  ((e) => setPassword(e.target.value), testStrengthPassword)
+                }
                 type="password"
                 name="password"
                 id="password"
                 placeholder="Password"
               />
             </fieldset>
+            <span className="strength-password" data-score={score} />
             <fieldset className="form-groupR">
               <input
                 className="form-inputR"
@@ -149,7 +166,9 @@ useEffect(() => {
             REGISTER
           </button>
           {emailerror && <p className="errorp"> Not a Valid Email</p>}
-          {passerror && <p className="errorp"> Passwords Doesn't Fullfil Requiremets</p>}
+          {passerror && (
+            <p className="errorp"> Passwords Doesn't Fullfil Requiremets</p>
+          )}
           {firsterror && <p className="errorp"> Passwords Don't Match</p>}
           {secerror && <p className="errorp"> User Already Exists</p>}
           <p className="signUp-Q">

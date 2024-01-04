@@ -118,9 +118,9 @@ def lookup_pwned_api_password(pwd):                                         #?: 
         hashes = (line.split(':') for line in res.text.splitlines())
         count = next((int(count) for t, count in hashes if t == tail), 0)    # faz a comparacao da tail com as tails da lista de hashes e conta-as
         if count:
-            return count
+            return False
         else:
-            return 0
+            return True
     else:
         print(handle_status_code(res.status_code)) 
-        return None
+        return True

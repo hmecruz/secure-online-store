@@ -45,6 +45,8 @@ def signup():
         if existing_user:
             return jsonify(False)
         else:
+            if not lookup_pwned_api_password(password):   #true->pwned not found, false->pwned found
+                return -1
             # Create User if It Doesn't Exist
             hashed_password = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt(rounds=16)) #Hash Password
             user = User(fname=fname, lname=lname, email=email, nick=nick, passwd=hashed_password, nib=nib, role="User")
@@ -102,11 +104,13 @@ def login():
         # Check if user exists
         user = db_session.query(User).filter_by(email=email).first()
         
-        pwned_count = lookup_pwned_api_password(password)   #int number of times found, none if error
 
         # Check if password is correct    
         if user and bcrypt.checkpw(password, user.passwd):
-            return jsonify(1) # 1 = Login Successful
+            if lookup_pwned_api_password(password):   #true->pwned not found, false->pwned found
+                return jsonify(1),True # 1 = Login and pwned not found
+            else:
+                return jsonify(1),False # 1 = Login and pwned found
         else:
             return jsonify(0) # 0 = Login Failed
 
@@ -123,7 +127,9 @@ def change_password():
             if not (user and check_password_hash(user.passwd, current_password)):
                 flash("Current password is incorrect!", 'error')
                 return redirect('/dashboard')
-
+            if not lookup_pwned_api_password(new_password):   #true->pwned not found, false->pwned found
+                return False
+            
             hashed_password = bcrypt.hashpw(new_password.encode('utf-8'), bcrypt.gensalt(rounds=16))
             user.passwd = hashed_password
             db_session.commit()
