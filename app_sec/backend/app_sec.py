@@ -40,12 +40,14 @@ def signup():
         password = bleach.clean(data['Password'], strip=True)
         nib = data['Nif']
 
+
         # Check if user already exists
         existing_user = db_session.query(User).filter_by(email=email).first()
         if existing_user:
             return jsonify(False)
+        if not password_requirements(password):
+            return jsonify(False), "Passoword does not match length requirements. Careful with consecutive spaces." # Zé o frontend precisa de estar preparado para receber e imprimir esta mensagem 
         else:
-            # Create User if It Doesn't Exist
             hashed_password = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt(rounds=16)) #Hash Password
             user = User(fname=fname, lname=lname, email=email, nick=nick, passwd=hashed_password, nib=nib, role="User")
             db_session.add(user)
@@ -127,6 +129,8 @@ def change_password():
 
         if user:
             if bcrypt.checkpw(current_password, user.passwd):
+                if not password_requirements(new_password):
+                    return jsonify(False), "Passoword does not match length requirements. Careful with consecutive spaces." # Zé o frontend precisa de estar preparado para receber e imprimir esta mensagem 
                 hashed_password = bcrypt.hashpw(new_password.encode('utf-8'), bcrypt.gensalt(rounds=16))
                 user.passwd = hashed_password
                 db_session.commit()
@@ -481,6 +485,14 @@ def verify_google_token(google_token):
         # Token is invalid
         #f'Invalid token: {str(e)}'
         return False
+
+def password_requirements(password):
+    password = " ".join(password.split())
+    if len(password) < 12 or len(password) > 128:
+        return False
+    return True
+    
+    
 
 if __name__ == "__main__":
     app.run(debug=True)
