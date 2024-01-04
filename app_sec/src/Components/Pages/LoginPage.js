@@ -32,6 +32,7 @@ function LoginPage() {
           expires: new Date(Date.now() + 86400000),
           sameSite: "none",
           secure: true,
+          httpOnly: true,
         });
         getCartPerson(email).then(function (result) {
           console.log(result);
