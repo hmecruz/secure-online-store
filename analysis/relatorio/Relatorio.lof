@@ -1,4 +1,11 @@
 \babel@toc {portuguese}{}\relax 
 \addvspace {10\p@ }
 \addvspace {10\p@ }
+\contentsline {figure}{\numberline {1}{\ignorespaces Resultado da Auditoria: Validity Percentage\relax }}{2}{figure.caption.9}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Resultado da Auditoria: Results Tabel\relax }}{2}{figure.caption.10}%
 \addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3}{\ignorespaces Função responsável pela obtenção do JWT Token\relax }}{5}{figure.caption.40}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Função responsável pelo envio do JWT Token para o backend\relax }}{6}{figure.caption.41}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Rota responável pela verificação do JWT Token e o login do utilizador\relax }}{7}{figure.caption.42}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Função verify\_google\_token\relax }}{7}{figure.caption.43}%

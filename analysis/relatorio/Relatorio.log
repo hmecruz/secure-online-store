@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2023.10.21)  30 DEC 2023 12:02
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2023.10.21)  4 JAN 2024 14:24
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -851,7 +851,26 @@ Package csquotes Info: ... found 'babel' package.
 Package csquotes Info: Adjusting default style.
 Package csquotes Info: Redefining alias 'default' -> 'portuguese'.
 
-(./Relatorio.aux)
+(./Relatorio.aux
+
+LaTeX Warning: Label `fig:login_google' multiply defined.
+
+
+LaTeX Warning: Label `fig:login_google' multiply defined.
+
+
+LaTeX Warning: Label `mitre' multiply defined.
+
+
+LaTeX Warning: Label `mitre' multiply defined.
+
+
+LaTeX Warning: Label `mitre' multiply defined.
+
+
+LaTeX Warning: Label `mitre' multiply defined.
+
+)
 \openout1 = `Relatorio.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 4.
@@ -970,7 +989,7 @@ Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: End \AtBeginDocument code.
  (./definições.tex) (./capa.tex
-<logotipo_ua.png, id=24, 513.92pt x 192.72pt>
+<logotipo_ua.png, id=48, 513.92pt x 192.72pt>
 File: logotipo_ua.png Graphic file (type png)
 <use logotipo_ua.png>
 Package pdftex.def Info: logotipo_ua.png  used on input line 4.
@@ -984,49 +1003,42 @@ er (name{page.1}) has been already used, duplicate ignored
                    \relax 
 l.36 \maketitle
                 [1]) (./resumo.tex
-LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 5
+LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 3
 .
 
 (/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
 File: t1cmtt.fd 2019/12/16 v2.5j Standard LaTeX font definitions
 )
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <10> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 5.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 5.
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 3.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 3.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 5.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 3.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <7> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 5.
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 3.
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <5> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 5.
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 3.
+Package acronym Info: Label `acro:sio' newly defined as it shall be overridden
+although it is yet undefined on input line 3.
+Package acronym Info: Label `acro:deti' newly defined as it shall be overridden
 
-
-LaTeX Warning: Reference `R' on page 1 undefined on input line 10.
-
-
-LaTeX Warning: Reference `I' on page 1 undefined on input line 12.
-
-
-LaTeX Warning: Reference `E' on page 1 undefined on input line 14.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 18--19
-
- []
-
+although it is yet undefined on input line 4.
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.31 \end{abstract}
-                    [1]) (./Relatorio.toc)
+l.23 \end{abstract}
+                    [1]) (./Relatorio.toc
+Package acronym Info: Label `acro:mfa' newly defined as it shall be overridden
+although it is yet undefined on input line 13.
+)
 \tf@toc=\write5
 \openout5 = `Relatorio.toc'.
 
@@ -1040,106 +1052,253 @@ l.31 \end{abstract}
 
 ] [2
 
-]
+pdfTeX warning (ext4): destination with the same identifier (name{sio}) has bee
+n already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.48 \chapter
+             {Introdução}]
 Cap\'{\i }tulo 1.
+Package acronym Info: Label `acro:asvs' newly defined as it shall be overridden
+
+although it is yet undefined on input line 52.
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.59 \chapter
-             {Auditoria} [1
+l.73     \item \textbf
+                      {\textit{Password strength evaluation:}} exigindo um n...
+[1
 
 ]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 22.48724pt, for example:
+(fancyhdr)                \setlength{\headheight}{22.48724pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
+
+pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.80 \chapter
+             {Auditoria} [2]
 Cap\'{\i }tulo 2.
+<images/ASVS Results.png, id=170, 837.1275pt x 484.81125pt>
+File: images/ASVS Results.png Graphic file (type png)
+<use images/ASVS Results.png>
+Package pdftex.def Info: images/ASVS Results.png  used on input line 110.
+(pdftex.def)             Requested size: 455.24408pt x 263.64357pt.
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.74 \chapter
-             {Titulo 3} [1
+l.114 
+       [1
 
 ]
+<images/ASVS Results Tab.png, id=176, 1060.96375pt x 386.44376pt>
+File: images/ASVS Results Tab.png Graphic file (type png)
+<use images/ASVS Results Tab.png>
+Package pdftex.def Info: images/ASVS Results Tab.png  used on input line 117.
+(pdftex.def)             Requested size: 455.24408pt x 165.81967pt.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 22.48724pt, for example:
+(fancyhdr)                \setlength{\headheight}{22.48724pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
+
+pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.134 \textbf{Nota:}
+                    \textit{o simbolo * indica que vulnerabilidades (problem...
+[2 <./images/ASVS Results.png> <./images/ASVS Results Tab.png>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 22.48724pt, for example:
+(fancyhdr)                \setlength{\headheight}{22.48724pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
+
+[3]
 Cap\'{\i }tulo 3.
-
-LaTeX Warning: Reference `A' on page 1 undefined on input line 79.
-
-
-LaTeX Warning: Reference `D' on page 1 undefined on input line 80.
-
-
-LaTeX Warning: Reference `G' on page 1 undefined on input line 81.
-
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.95 \chapter
-             *{Conclusão:} [1
-
-]pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has
- been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.102 \chapter
-              *{Contribuições dos Autores} [2
+l.201 \subsection
+                 *{Requerimento: 4.0.2-2.1.1} [1
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 104--105
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 22.48724pt, for example:
+(fancyhdr)                \setlength{\headheight}{22.48724pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
+
+pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.226 \chapter
+              {Software Features} [2]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 22.48724pt, for example:
+(fancyhdr)                \setlength{\headheight}{22.48724pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
+
+pdfTeX warning (ext4): destination with the same identifier (name{page.3}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.226 \chapter
+              {Software Features} [3]
+Cap\'{\i }tulo 4.
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@ac' on input line 246.
+
+[4
+
+]
+Package acronym Info: Label `acro:jwt' newly defined as it shall be overridden
+although it is yet undefined on input line 260.
+<images/google_login_front.png, id=238, 869.49844pt x 420.06938pt>
+File: images/google_login_front.png Graphic file (type png)
+<use images/google_login_front.png>
+Package pdftex.def Info: images/google_login_front.png  used on input line 271.
+
+(pdftex.def)             Requested size: 455.24408pt x 219.93721pt.
+<images/call_login_google.jpg, id=239, 575.14874pt x 275.0275pt>
+File: images/call_login_google.jpg Graphic file (type jpg)
+<use images/call_login_google.jpg>
+Package pdftex.def Info: images/call_login_google.jpg  used on input line 278.
+(pdftex.def)             Requested size: 455.24408pt x 217.69739pt.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 22.48724pt, for example:
+(fancyhdr)                \setlength{\headheight}{22.48724pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
+
+[5 <./images/google_login_front.png>]
+<images/MFA_login_google.png, id=251, 685.8122pt x 502.87875pt>
+File: images/MFA_login_google.png Graphic file (type png)
+<use images/MFA_login_google.png>
+Package pdftex.def Info: images/MFA_login_google.png  used on input line 288.
+(pdftex.def)             Requested size: 455.24408pt x 333.81932pt.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 22.48724pt, for example:
+(fancyhdr)                \setlength{\headheight}{22.48724pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
+
+[6 <./images/call_login_google.jpg>]
+<images/verify_token.png, id=256, 581.17125pt x 192.72pt>
+File: images/verify_token.png Graphic file (type png)
+<use images/verify_token.png>
+Package pdftex.def Info: images/verify_token.png  used on input line 297.
+(pdftex.def)             Requested size: 455.24408pt x 150.96498pt.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 22.48724pt, for example:
+(fancyhdr)                \setlength{\headheight}{22.48724pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
+
+[7 <./images/MFA_login_google.png> <./images/verify_token.png>] [8
+
+]
+Underfull \hbox (badness 10000) in paragraph at lines 325--326
 
  []
 
-[3
+[9
 
 ]
-Underfull \hbox (badness 7344) in paragraph at lines 161--163
+Underfull \hbox (badness 7344) in paragraph at lines 383--385
 []\T1/cmr/m/n/10 MITRE: A Community-Developed List of Soft-ware and Hard-ware W
 e-ak-ness Ty-pes. |
  []
 
-[4
+
+Overfull \hbox (101.44649pt too wide) in paragraph at lines 387--389
+[]\T1/cmr/m/n/10 ASVS Chec-klist - Com-pa-t�-vel com ASVS ver-sion 4.0.2 [] 
+ []
+
+
+Overfull \hbox (198.84157pt too wide) in paragraph at lines 391--393
+[]\T1/cmr/m/n/10 OWASP: Open Web Ap-pli-ca-tion Se-cu-rity Pro-ject [] 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 395--397
+[]\T1/cmr/m/n/10 OWASP: Open Web Ap-pli-ca-tion Se-cu-rity Pro-ject - TOP 10
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 399--401
+[]\T1/cmr/m/n/10 OWASP: Open Web Ap-pli-ca-tion Se-cu-rity Pro-ject - Zed At-ta
+ck Proxy. |
+ []
+
+[10
 
 ] (./Relatorio.aux)
 
-LaTeX Warning: There were undefined references.
+LaTeX Warning: There were multiply-defined labels.
 
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
-
-Package rerunfilecheck Warning: File `Relatorio.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `Relatorio.out':
-(rerunfilecheck)             Before: C24B2532217D6D8FFFDA2DEEB46A176B;482
-(rerunfilecheck)             After:  21D756722F44C2845A114EF5A46AB670;484.
+Package rerunfilecheck Info: File `Relatorio.out' has not changed.
+(rerunfilecheck)             Checksum: D4014FBDAEFA0581B433F322B21EE520;1914.
 Package logreq Info: Writing requests to 'Relatorio.run.xml'.
 \openout1 = `Relatorio.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 23407 strings out of 478287
- 403653 string characters out of 5849288
- 1138522 words of memory out of 5000000
- 41224 multiletter control sequences out of 15000+600000
- 485514 words of font info for 67 fonts, out of 8000000 for 9000
+ 23555 strings out of 478287
+ 406098 string characters out of 5849288
+ 1140972 words of memory out of 5000000
+ 41291 multiletter control sequences out of 15000+600000
+ 487664 words of font info for 70 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 74i,9n,120p,1088b,1634s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 74i,12n,120p,1088b,1660s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t1.enc}{/usr/share/texmf/
 fonts/enc/dvips/cm-super/cm-super-ts1.enc}</usr/share/texlive/texmf-dist/fonts/
 type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texmf/fonts/type1/public/cm-sup
-er/sfbx1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1440.pfb></us
-r/share/texmf/fonts/type1/public/cm-super/sfbx2074.pfb></usr/share/texmf/fonts/
-type1/public/cm-super/sfbx2488.pfb></usr/share/texmf/fonts/type1/public/cm-supe
-r/sfrm0900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1000.pfb></usr
-/share/texmf/fonts/type1/public/cm-super/sfrm1200.pfb></usr/share/texmf/fonts/t
-ype1/public/cm-super/sfrm1440.pfb></usr/share/texmf/fonts/type1/public/cm-super
-/sfrm2488.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1000.pfb></usr/
-share/texmf/fonts/type1/public/cm-super/sftt1000.pfb>
-Output written on Relatorio.pdf (12 pages, 271235 bytes).
+er/sfbi1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1000.pfb></us
+r/share/texmf/fonts/type1/public/cm-super/sfbx1200.pfb></usr/share/texmf/fonts/
+type1/public/cm-super/sfbx1440.pfb></usr/share/texmf/fonts/type1/public/cm-supe
+r/sfbx2074.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx2488.pfb></usr
+/share/texmf/fonts/type1/public/cm-super/sfcc1000.pfb></usr/share/texmf/fonts/t
+ype1/public/cm-super/sfrm0900.pfb></usr/share/texmf/fonts/type1/public/cm-super
+/sfrm1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1200.pfb></usr/
+share/texmf/fonts/type1/public/cm-super/sfrm1440.pfb></usr/share/texmf/fonts/ty
+pe1/public/cm-super/sfrm2488.pfb></usr/share/texmf/fonts/type1/public/cm-super/
+sfti1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt1000.pfb>
+Output written on Relatorio.pdf (21 pages, 1186539 bytes).
 PDF statistics:
- 185 PDF objects out of 1000 (max. 8388607)
- 139 compressed objects within 2 object streams
- 30 named destinations out of 1000 (max. 500000)
- 46 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 394 PDF objects out of 1000 (max. 8388607)
+ 320 compressed objects within 4 object streams
+ 100 named destinations out of 1000 (max. 500000)
+ 124 words of extra memory for PDF output out of 10000 (max. 10000000)
 
