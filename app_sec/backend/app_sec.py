@@ -6,8 +6,10 @@ from werkzeug.security import check_password_hash
 from db_tables import PurchasedItem, User, Cart, Address, Product, ProductRatings, CartItems
 import os
 import bcrypt
-from  db_aux import add_product, change_product, rate_comment_product 
+from  db_aux import add_product, change_product, rate_comment_product
 import bleach
+import hashlib
+import requests as pyrequests
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 
@@ -39,20 +41,20 @@ def signup():
         nick = bleach.clean(data['Email'], strip=True)
         password = bleach.clean(data['Password'], strip=True)
         nib = data['Nif']
-
-
         # Check if user already exists
         existing_user = db_session.query(User).filter_by(email=email).first()
         if existing_user:
             return jsonify(False)
         if not password_requirements(password):
-            return jsonify(False), "Passoword does not match length requirements. Careful with consecutive spaces." # Zé o frontend precisa de estar preparado para receber e imprimir esta mensagem 
-        else:
-            hashed_password = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt(rounds=16)) #Hash Password
-            user = User(fname=fname, lname=lname, email=email, nick=nick, passwd=hashed_password, nib=nib, role="User")
-            db_session.add(user)
-            db_session.commit()
-            return jsonify(True)
+            return jsonify("Passoword does not match length requirements. Careful with consecutive spaces.") # Zé o frontend precisa de estar preparado para receber e imprimir esta mensagem 
+        if lookup_pwned_api_password(password):
+            return jsonify("Password Was Found in Multiple Security Breaches. Please choose another one.")
+        
+        hashed_password = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt(rounds=16)) #Hash Password
+        user = User(fname=fname, lname=lname, email=email, nick=nick, passwd=hashed_password, nib=nib, role="User")
+        db_session.add(user)
+        db_session.commit()
+        return jsonify(True)
 
 
 # Route: Login through Google
@@ -67,7 +69,6 @@ def login_google():
             # Get Data from Frontend
             data = request.json # Token in Json format --> 'google_token': token
             google_token = data
-            print(google_token)
 
             # Verify the token using Google's token verification endpoint
             id_info = verify_google_token(google_token)
@@ -103,13 +104,16 @@ def login():
         # Get Data From Frontend
         data = request.json
         email = bleach.clean(data['Email'], strip=True)
-        password = bleach.clean(data['Password'], strip=True).encode('utf-8')
+        password = bleach.clean(data['Password'], strip=True)
+        encpass = password.encode('utf-8')
 
         # Check if user exists
         user = db_session.query(User).filter_by(email=email).first()
 
         # Check if password is correct    
-        if user and bcrypt.checkpw(password, user.passwd):
+        if user and bcrypt.checkpw(encpass, user.passwd):
+            if lookup_pwned_api_password(password):
+                return jsonify("Password Was Found in Multiple Security Breaches. Please change your password.")
             return jsonify(1) # 1 = Login Successful
         else:
             return jsonify(0) # 0 = Login Failed
@@ -121,6 +125,7 @@ def change_password():
         email = bleach.clean(data[0], strip=True)
         if '%40' in email:
             email = email.replace('%40', '@')
+        unpass = bleach.clean(data[1], strip=True)
         current_password = bleach.clean(data[1], strip=True).encode('utf-8')
         new_password = bleach.clean(data[2], strip=True)
 
@@ -130,32 +135,15 @@ def change_password():
         if user:
             if bcrypt.checkpw(current_password, user.passwd):
                 if not password_requirements(new_password):
-                    return jsonify(False), "Passoword does not match length requirements. Careful with consecutive spaces." # Zé o frontend precisa de estar preparado para receber e imprimir esta mensagem 
+                    return jsonify("Passoword does not match length requirements. Careful with consecutive spaces.")
+                if lookup_pwned_api_password(unpass):
+                    return jsonify("Password Was Found in Multiple Security Breaches. Please change your password.")
                 hashed_password = bcrypt.hashpw(new_password.encode('utf-8'), bcrypt.gensalt(rounds=16))
                 user.passwd = hashed_password
                 db_session.commit()
                 return jsonify(1)
 
-        return jsonify(0)
-
-@app.route('/dashboard')
-def dashboard():
-    if 'user_id' in session:
-        user_id = session['user_id']
-        user = db_session.query(User).filter_by(user_id=user_id).first()
-
-        return render_template('dashboard.html', user=user)
-    else:
-        flash("You need to login first! ", 'ERROR')
-        return redirect('/login')
-    
-
-@app.route('/logout')
-def logout():
-    session.pop('user_id', None)
-    flash("You have logged out.", 'SUCESS')
-    return redirect('/login')
-
+        return jsonify(0)   
 
 @app.route('/mecart', methods=['POST'])
 def mecart():
@@ -492,6 +480,20 @@ def password_requirements(password):
         return False
     return True
     
+def lookup_pwned_api_password(pwd):
+    sha1pwd = hashlib.sha1(pwd.encode('utf-8')).hexdigest().upper()
+    head, tail = sha1pwd[:5], sha1pwd[5:]
+    url = 'https://api.pwnedpasswords.com/range/' + head
+    res = pyrequests.get(url)
+    if res.ok:
+        hashes = (line.split(':') for line in res.text.splitlines())
+        count = next((int(count) for t, count in hashes if t == tail), 0)
+        if count:
+            return True
+        else:
+            return False
+    else: 
+        return False
     
 
 if __name__ == "__main__":

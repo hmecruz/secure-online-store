@@ -3,7 +3,6 @@ import Cookies from 'universal-cookie'
 import '../../App.css'
 import './LoginPage.css'
 import { Link, useNavigate } from 'react-router-dom'
-import { jwtDecode } from "jwt-decode";
 import { getCartPerson, logPerson, logentry, logGoogle } from '../ConnectAPI/PeopleManager'
 
 function LoginPage() {
@@ -32,10 +31,8 @@ function LoginPage() {
           expires: new Date(Date.now() + 86400000),
           sameSite: "none",
           secure: true,
-          httpOnly: true,
         });
         getCartPerson(email).then(function (result) {
-          console.log(result);
           window.localStorage.setItem("detitalismoh", JSON.stringify(result));
         });
         navigatetoHome();
@@ -53,7 +50,12 @@ function LoginPage() {
     logentry.Email = email;
     logentry.Password = password;
     logPerson(logentry).then(function (result) {
-      setResult(result);
+      if(result === 1 || result === 0){
+        setResult(result);
+      } else {
+        alert(result);
+        setResult(1);
+      }
     });
   };
   const isValidInput = (email, password) => {

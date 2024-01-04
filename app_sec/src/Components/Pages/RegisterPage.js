@@ -20,7 +20,7 @@ function RegisterPage() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const minLength = 8;
+    const minLength = 12;
     const hasUppercase = /[A-Z]/.test(password);
     const hasLowercase = /[a-z]/.test(password);
     const hasNumber = /[0-9]/.test(password);
@@ -70,8 +70,10 @@ useEffect(() => {
       regPerson(regentry).then(function (result) {
         if (result === true) {
           navigate("/Login");
-        }else{
+        }else if(result === false){
           setsecError(true);
+        }else{
+          alert(result);
         }
       });
     }

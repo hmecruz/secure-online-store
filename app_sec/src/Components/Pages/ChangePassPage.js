@@ -35,7 +35,11 @@ function PassPage() {
         data[1] = oldpass
         data[2] = newpass
         updatePass(data).then(function (result) {
-            setSucss(result)
+            if(result === 1){
+                setSucss(1)
+            } else {
+                alert(result);
+            }
         });
     }
 
