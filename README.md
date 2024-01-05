@@ -26,7 +26,57 @@ Este projeto foi realizado por um grupo de quatro pessoas com os seguintes objet
 
 ## Auditoria e Correções em Concordancia com ASVS
 
+Após análise dos resultados demonstrados em reunião geral dos elementos do grupo de trabalho, foram selecionadas diversas vulnerabilidades para correção primária/prioritária:
+
+*Nota:* *O símbolo \* indica que vulnerabilidades (problema) está correlacionado de certa forma.*
+
+- 4.0.2-2.1.5 
+- 4.0.2-5.2.5 *
+- 4.0.2-5.2.8 *
+- 4.0.2-5.5.1 *
+- 4.0.2-8.2.1
+- 4.0.2-8.3.4
+- 4.0.2-12.1.1
+- 4.0.2-13.2.2
+- 4.0.2-14.2.2
+- 4.0.2-14.3.2 *
+- 4.0.2-14.4.3  
+
+Para além destas vulnerabilidades primárias, foram selecionadas algumas vulnerabilidades extra para efetuar correção "secundária":
+
+- 4.0.2-2.1.1
+- 4.0.2-2.1.2
+- 4.0.2-2.1.7
+- 4.0.2-2.1.8
+- 4.0.2-2.1.12
+- 4.0.2-3.2.3 *
+- 4.0.2-3.3.1 *
+- 4.0.2-3.4.1
+- 4.0.2-3.4.2
+- 4.0.2-3.4.3
+- 4.0.2-3.4.4
+- 4.0.2-5.1.5
+- 4.0.2-8.3.3
+- 4.0.2-14.3.3
+- 4.0.2-14.4.2
+- 4.0.2-14.4.5
+- 4.0.2-14.4.6
+
 ## ----------------------------------------------------
+## Resultados de Auditoria
+
+
+## ----------------------------------------------------
+## Recursos e Ferramentas Automáticas de Auditoria
+- **ASVS CheckList:** compatível com ASVS version 4.0.2, em [https://github.com/shenril/owasp-asvs-checklist](https://github.com/shenril/owasp-asvs-checklist)
+- **Revisão e Análise Manual de código fonte.**
+- **Ferramentas de pesquisa automática (automatic penetration tests):**
+- **OWASP ZAP (Zed Attack Proxy):** ferramenta de segurança open source para testar a segurança de aplicações web, para identificar vulnerabilidades no decorrer do desenvolvimento.  
+- **Bandit:** ferramenta de segurança open source focada em identificar vulnerabilidades em código Python, analisando o código fonte relativamente a boas práticas, potenciais vulnerabilidades.
+- **Snyk:** ferramenta de segurança que identifica vulnerabilidades em bibliotecas de software open-source, com suporte para diversas linguagens de programação, oferecendo ainda soluções para mitigar os riscos inerentes a detecções.
+- **Nikto:** ferramenta de código aberto que testa a segurança de servidores web, identificando potenciais vulnerabilidades e/ou configurações incorretas.
+- **Safety:** ferramenta para Python developers que verifica e alerta sobre possíveis vulnerabilidades em bibliotecas 3rd party, melhorando a segurança informática em projetos desenvolvidos com Python.
+
 ## ----------------------------------------------------
 
 ## Instalação
