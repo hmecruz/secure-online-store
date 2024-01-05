@@ -22,20 +22,12 @@ function RegisterPage() {
 
   useEffect(() => {
     const minLength = 12;
-    const maxLength = 128;
     const hasUppercase = /[A-Z]/.test(password);
     const hasLowercase = /[a-z]/.test(password);
     const hasNumber = /[0-9]/.test(password);
-    if (
-      (password.length >= minLength &&
-        password.length <= maxLength &&
-        hasUppercase &&
-        hasLowercase &&
-        hasNumber) ||
-      password.length < 1
-    ) {
+    if (password.length >= minLength && hasUppercase && hasLowercase && hasNumber || password.length < 1) {
       setPassError(false);
-    } else {
+    }else{
       setPassError(true);
     }
     if (password === "" || confpassword === "") {
@@ -160,6 +152,7 @@ useEffect(() => {
           <button className="reg-btn" onClick={handleSubmit}>
             REGISTER
           </button>
+          <p>By Clicking in register you accept the <Link to='/TermsCond'>Terms and Conditions</Link></p>
           {emailerror && <p className="errorp"> Not a Valid Email</p>}
           {passerror && <p className="errorp"> Passwords Doesn't Fullfil Requiremets</p>}
           {firsterror && <p className="errorp"> Passwords Don't Match</p>}

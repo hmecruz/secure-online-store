@@ -18,6 +18,7 @@ import CheckoutPage from './Components/Pages/CheckoutPage.js';
 import WishlistPage from './Components/Pages/WhislistPage.js';
 import ReciptPage from './Components/Pages/ReciptPage.js';
 import LastOrderPage from './Components/Pages/LastOrdersPage.js';
+import TermsCond from './Components/Pages/TermsCond.js';
 import Item0 from './Components/Pages/ItemPages/item0.js';
 import Item1 from './Components/Pages/ItemPages/item1.js';
 import Item2 from './Components/Pages/ItemPages/item2.js';
@@ -55,6 +56,7 @@ function App() {
           <Route path='/Wishlist' element={<WishlistPage />} />
           <Route path='/Recipt' element={<ReciptPage />} />
           <Route path='/LastOrders' element={<LastOrderPage />} />
+          <Route path='TermsCond' element={<TermsCond />} />
           <Route path='/Item1' element={<Item1 />} />
           <Route path='/Item2' element={<Item2 />} />
           <Route path='/Item3' element={<Item3 />} />
