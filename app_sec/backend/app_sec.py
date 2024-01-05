@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, flash, session, jsonify
+from flask import Flask, make_response, render_template, request, redirect, flash, session, jsonify
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker
@@ -44,17 +44,33 @@ def signup():
         # Check if user already exists
         existing_user = db_session.query(User).filter_by(email=email).first()
         if existing_user:
-            return jsonify(False)
+            response = jsonify(False)
+            response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+            response.headers['Pragma'] = 'no-cache'
+            response.headers['Expires'] = '0'
+            return response
         if not password_requirements(password):
-            return jsonify("Passoword does not match length requirements. Careful with consecutive spaces.") # Zé o frontend precisa de estar preparado para receber e imprimir esta mensagem 
+            response = jsonify("Passoword does not match length requirements. Careful with consecutive spaces.")
+            response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+            response.headers['Pragma'] = 'no-cache'
+            response.headers['Expires'] = '0'
+            return response
         if lookup_pwned_api_password(password):
-            return jsonify("Password Was Found in Multiple Security Breaches. Please choose another one.")
+            response = jsonify("Password Was Found in Multiple Security Breaches. Please choose another one.")
+            response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+            response.headers['Pragma'] = 'no-cache'
+            response.headers['Expires'] = '0'
+            return response
         
-        hashed_password = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt(rounds=16)) #Hash Password
+        hashed_password = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt(rounds=16))
         user = User(fname=fname, lname=lname, email=email, nick=nick, passwd=hashed_password, nib=nib, role="User")
         db_session.add(user)
         db_session.commit()
-        return jsonify(True)
+        response = jsonify(True)
+        response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+        response.headers['Pragma'] = 'no-cache'
+        response.headers['Expires'] = '0'
+        return response
 
 
 # Route: Login through Google
@@ -65,33 +81,33 @@ def signup():
 @limiter.limit("20/day") 
 def login_google():
     if request.method == 'POST':
-        try:
-            # Get Data from Frontend
-            data = request.json # Token in Json format --> 'google_token': token
-            google_token = data
+        # Get Data from Frontend
+        data = request.json # Token in Json format --> 'google_token': token
+        google_token = data
 
-            # Verify the token using Google's token verification endpoint
-            id_info = verify_google_token(google_token)
-            if not id_info: return jsonify(0) # Login Failed --> Token is Invalid
+        # Verify the token using Google's token verification endpoint
+        id_info = verify_google_token(google_token)
+        if not id_info: return jsonify(0) # Login Failed --> Token is Invalid
 
-            # Extract user information from the token
-            email = id_info['email']
-            name = id_info['name']
+        # Extract user information from the token
+        email = id_info['email']
+        name = id_info['name']
 
-            # Check if user exists
-            user = db_session.query(User).filter_by(email=email).first()
+        # Check if user exists
+        user = db_session.query(User).filter_by(email=email).first()
 
-            #Register in case user does not exist yet
-            if not user:
-                # Create a new user account if the user doesn't exist
-                user = User(fname=name, lname="", email=email, nick=name, passwd="", nib=None, role="User")
-                db_session.add(user)
-                db_session.commit()
+        #Register in case user does not exist yet
+        if not user:
+            # Create a new user account if the user doesn't exist
+            user = User(fname=name, lname="", email=email, nick=name, passwd="", nib=None, role="User")
+            db_session.add(user)
+            db_session.commit()
 
-            return jsonify(1) # Login and/or Register Sucessful
-
-        except ValueError as e:
-            return False, f'Invalid token: {str(e)}'
+        response = jsonify(1)
+        response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+        response.headers['Pragma'] = 'no-cache'
+        response.headers['Expires'] = '0'
+        return response
         
 # Route: Login
 @app.route('/login', methods=['GET', 'POST'])
@@ -114,9 +130,17 @@ def login():
         if user and bcrypt.checkpw(encpass, user.passwd):
             if lookup_pwned_api_password(password):
                 return jsonify("Password Was Found in Multiple Security Breaches. Please change your password.")
-            return jsonify(1) # 1 = Login Successful
+            response = jsonify(1)
+            response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+            response.headers['Pragma'] = 'no-cache'
+            response.headers['Expires'] = '0'
+            return response # 1 = Login Successful
         else:
-            return jsonify(0) # 0 = Login Failed
+            response = jsonify(0)
+            response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+            response.headers['Pragma'] = 'no-cache'
+            response.headers['Expires'] = '0'
+            return response # 0 = Login Failed
 
 @app.route('/change_password', methods=['POST'])
 def change_password():
@@ -130,7 +154,6 @@ def change_password():
         new_password = bleach.clean(data[2], strip=True)
 
         user = db_session.query(User).filter_by(email=email).first()
-        print(user)
 
         if user:
             if bcrypt.checkpw(current_password, user.passwd):
@@ -141,9 +164,17 @@ def change_password():
                 hashed_password = bcrypt.hashpw(new_password.encode('utf-8'), bcrypt.gensalt(rounds=16))
                 user.passwd = hashed_password
                 db_session.commit()
-                return jsonify(1)
+                response = jsonify(1)
+                response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+                response.headers['Pragma'] = 'no-cache'
+                response.headers['Expires'] = '0'
+                return response
 
-        return jsonify(0)   
+        response = jsonify(0)
+        response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+        response.headers['Pragma'] = 'no-cache'
+        response.headers['Expires'] = '0'
+        return response   
 
 @app.route('/mecart', methods=['POST'])
 def mecart():
@@ -171,13 +202,17 @@ def mecart():
             items_in_cart = db_session.query(CartItems).filter_by(cart_id=user_cart.cart_id).all()
             for item in items_in_cart:
                 cart_items[item.product_id - 1] = item.quantity
-            return jsonify(cart_items)
         else:
             # If user has no cart, create a new one
             cart = Cart(user_id=user.user_id, total_cost=0, in_cart=b'\x00')
             db_session.add(cart)
             db_session.commit()
-            return jsonify(cart_items)
+        
+        response = jsonify(cart_items)
+        response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+        response.headers['Pragma'] = 'no-cache'
+        response.headers['Expires'] = '0'
+        return response
     
 
 @app.route('/meaddr', methods=['POST'])
@@ -245,9 +280,11 @@ def upCart():
         )
         db_session.add(new_cart)
         db_session.commit()
-        return jsonify(1)
-    else:
-        return jsonify({"error": "User not found."})
+        response = jsonify(1)
+        response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+        response.headers['Pragma'] = 'no-cache'
+        response.headers['Expires'] = '0'
+        return response
 
 
 @app.route('/postAddress', methods=['POST'])
@@ -275,9 +312,11 @@ def pstAddr():
         db_session.add(new_address)
         db_session.commit()
 
-        return jsonify(1)
-    else:
-        return jsonify({"error": "User not found."})
+        response = jsonify(1)
+        response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+        response.headers['Pragma'] = 'no-cache'
+        response.headers['Expires'] = '0'
+        return response
 
 # Endcart: chamada quando o user finaliza a compra, apaga o carrinho atual e adiciona ao pasbuy, 
 # que são basicamente todas as encomendas já feitas e finalizadas
@@ -350,7 +389,11 @@ def get_items():
             'imagePath': product.imagePath
         }
         products_list.append(product_dict)
-    return jsonify(products_list)
+    response = jsonify(products_list)
+    response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+    response.headers['Pragma'] = 'no-cache'
+    response.headers['Expires'] = '0'
+    return response
 
 # ROTA: ADD PRODUCT (ADMIN ONLY)
 @app.route('/add_product', methods=['POST'])
@@ -404,14 +447,6 @@ def change_product_route(product_id):
     else:
         return jsonify({'error': 'Please log in first!'})
 
-@app.route('/search_product', methods=['POST'])
-def search_product():
-    if request.method == 'POST':
-        search_query = bleach.clean(request.form.get('query'), strip=True)
-        query = text("SELECT * FROM products WHERE descrip LIKE :search_query")
-
-        products = db_session.execute(query, {"search_query": f"%{search_query}%"})
-        return render_template('search_results.html', products=products)
 
 @app.route('/rate_comment_product', methods=['POST'])
 def rate_comment_product_route():
