@@ -180,13 +180,35 @@ Para alem destas vulnerabilidades primárias, foram selecionadas algumas vulnera
 
 \section{Correcções Prioritárias:}
 
-INTRODUZIR EXPLICAÇÃO DA VULNERABILIDADE, COMO AFETA O WEBSITE E COMO A RESOLVÊMOS (USO DE IMAGENS PREFERENCIALMENTE)
 
 \subsection*{Requerimento: 4.0.2-2.1.5}
 \subsection*{Requerimento: 4.0.2-5.2.5}
 \subsection*{Requerimento: 4.0.2-5.2.8}
 \subsection*{Requerimento: 4.0.2-5.5.1}
 \subsection*{Requerimento: 4.0.2-8.2.1}
+O 1º requisito ASVS do capítulo 8 (\textit{"Data Protection"}), secção 2 (\textit{"Client-side Data Protection"}), foi detectado através da análise manual do código Backend presente no ficheiro \textbf{app\_sec.py}. Neste, não são definidos cabeçalho \textit{"anti-caching"} por forma a evitar que dados sensíveis sejam armazenados em cache nos browsers modernos, como se pode verificar na Figura \ref{fig:det8.2.1}:
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=16cm]{images/Detecção_8_2_1.png}
+      \caption{Exemplo de Detecção - Requerimento: 4.0.2-8.2.1 - (app\_sec.py, rota signup )}
+      \label{fig:det8.2.1}
+\end{figure}
+
+
+Assim, por forma a corrigir este problema, foram implementadas respostas (responses) encapsuladas em cabeçalhos com instruções de controlo de cache, como podemos analisar na Figura \ref{fig:cor8.2.1}:
+
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=16cm]{images/Correcção_8_2_1.png}
+      \caption{Correcção - Requerimento: 4.0.2-8.2.1 - (app\_sec.py, rota \_signup )}
+      \label{fig:cor8.2.1}
+\end{figure}
+
+A principal alteração foi a adição de cabeçalhos de controlo de cache (Cache-Control, Pragma e Expires) na resposta (response) encapsulada nestes. que indicam explicitamente que o conteúdo não deve ser armazenado, evitando assim persistência de dados sensíveis em caches não controladas de browsers, anulando a possibilidade das informações sejam "recuperadas" por utilizadores não autorizados (atacantes).
+
+
 \subsection*{Requerimento: 4.0.2-8.3.4}
 \subsection*{Requerimento: 4.0.2-12.1.1}
 \subsection*{Requerimento: 4.0.2-13.2.2}
@@ -196,7 +218,6 @@ INTRODUZIR EXPLICAÇÃO DA VULNERABILIDADE, COMO AFETA O WEBSITE E COMO A RESOLV
 
 \section{Correcções Secundárias:}
 
-INTRODUZIR EXPLICAÇÃO DA VULNERABILIDADE, COMO AFETA O WEBSITE E COMO A RESOLVÊMOS (USO DE IMAGENS PREFERENCIALMENTE)
 
 \subsection*{Requerimento: 4.0.2-2.1.1}
 \subsection*{Requerimento: 4.0.2-2.1.2}
@@ -233,13 +254,9 @@ Foram implementadas duas funcionalidades de software com o objetivo de melhorar 
 
 \section{Password Strength Evaluation}
 
-A necessidade de passwords fortes e seguras é essencial para a segurança do website e do utilizador. Para assegurar esse requesito, foram aplicadas medidas imperativas para a criação ou alteração de uma password, tais como, a verificação de tamanho e variedade de caracteres usados, a avaliação da força da password e a verificação de correspondências com data breaches. 
+A necessidade de passwords fortes e seguras é essencial para a segurança do website e do utilizador. Para cumprir com este requisito, foram aplicadas medidas imperativas para a criação ou alteração de uma password, tais como, a verificação de tamanho e variedade de caracteres usados, a avaliação da força da password e a verificação de correspondências com data breaches. 
 
------
-PARAGRAFO SOBRE REQUISITOS PARA A PASSWORD(tamanho caracteres….)
-----
-
-A função \texttt{lookup\_pwned\_api\_password} foi outra implementação que garante uma abordagem para avaliar a segurança de passwords, fazendo uso da API do Have I Been Pwned. Esta função verifica se a password já foi descoberta em data breaches e consequentemente insegura.
+Para a verificação de correspondências com data breaches, a função \texttt{lookup\_pwned\_api\_password} foi implementada, fazendo uso da API do Have I Been Pwned. Esta função verifica se a password já foi descoberta em data breaches e consequentemente insegura.
 Também foi verificado que esta api é segura devido ao uso da propriedade k-anonymity, onde apenas é fornecido os primeiros 5 caracteres do hash da password para a api retornar uma lista de hashes de passwords. A partir dessa lista é procurado o hash completo igual ao hash da password a ser avaliada para então tirar conclusões. 
 
 
@@ -338,11 +355,11 @@ Este projecto ilustra claramente as consequências significativas no mundo real 
             \begin{tabular}{|c|c|c|c|c|}\hline
                 Contribuição & João Vieira & José Silva & Henrique Cruz & Luís Diogo  \\ 
                 \hline
-        	    Produção de Relatório (LaTex)                           & 0~\% & 0~\% & 0~\% & 0~\% \\
-			    Correcções de Projecto iniciais           				& 0~\% & 0~\% & 0~\% & 0~\% \\                
-                Identificação ASVS, Testes e Auditoria    				& 0~\% & 0~\% & 0~\% & 0~\% \\
-                Correcção de Vulnerabilidades           				& 0~\% & 0~\% & 0~\% & 0~\% \\
-                Implementação de Funcionalidades de Software          	& 0~\% & 0~\% & 0~\% & 0~\% \\  
+        	    Produção de Relatório (LaTex)                           & 25~\% & 25~\% & 25~\% & 25~\% \\
+			    Correcções de Projecto iniciais           				& 50~\% & 50~\% & 0~\% & 0~\% \\                
+                Identificação ASVS, Testes e Auditoria    				& 80~\% & 0~\% & 20~\% & 0~\% \\
+                Correcção de Vulnerabilidades           				& 25~\% & 25~\% & 25~\% & 25~\% \\
+                Implementação de 2 Novas Funcionalidades          	    & 0~\% & 10~\% & 40~\% & 40~\% \\  
             \hline
             \end{tabular}
             \label{tab.contribuições}
