@@ -22,12 +22,20 @@ function RegisterPage() {
 
   useEffect(() => {
     const minLength = 12;
+    const maxLength = 128;
     const hasUppercase = /[A-Z]/.test(password);
     const hasLowercase = /[a-z]/.test(password);
     const hasNumber = /[0-9]/.test(password);
-    if (password.length >= minLength && hasUppercase && hasLowercase && hasNumber || password.length < 1) {
+    if (
+      (password.length >= minLength &&
+        password.length <= maxLength &&
+        hasUppercase &&
+        hasLowercase &&
+        hasNumber) ||
+      password.length < 1
+    ) {
       setPassError(false);
-    }else{
+    } else {
       setPassError(true);
     }
     if (password === "" || confpassword === "") {
