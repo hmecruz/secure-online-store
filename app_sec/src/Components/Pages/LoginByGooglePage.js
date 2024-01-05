@@ -1,19 +1,13 @@
 import React, {useEffect, useState} from 'react'
 import Cookies from 'universal-cookie'
 import '../../App.css'
-import './LoginPage.css'
+import './LoginByGooglePage.css'
 import { Link, useNavigate } from 'react-router-dom'
 import { jwtDecode } from "jwt-decode";
 import { getCartPerson, logPerson, logentry, logGoogle } from '../ConnectAPI/PeopleManager'
 
 function LoginByGooglePage() {
   /************ Const Declaration ************/
-  const cookies = new Cookies();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [invLogin1, setInvLogin1] = useState(false);
-  const [invLogin2, setInvLogin2] = useState(false);
-  const [bResult, setResult] = useState(9);
   const navigate = useNavigate();
   const navigatetoHome = () => {
     navigate("/");
@@ -53,17 +47,15 @@ function LoginByGooglePage() {
 
   }, []);
 
-  /************ Submit Login ************/
-
- 
-
 
   /************ Main Function ************/
 return (
+  
   <section className="login-main-container">
+    <div className="cover">d</div>
     <section className="login-container">
       <section className="login-logo">
-        <Link to="/">
+        <Link>
           <img src="/Images/DETItalismo.png" alt="logo" height={60} />
         </Link>
         <p className="slogan">Building the Future, One Byte at a Time</p>
