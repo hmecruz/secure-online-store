@@ -3,6 +3,7 @@ import '../../App.css'
 import './RegisterPage.css'
 import { Link, useNavigate } from 'react-router-dom'
 import { regentry, regPerson } from '../ConnectAPI/PeopleManager';
+import PasswordStrengthBar from 'react-password-strength-bar';
 
 function RegisterPage() {
   /************ Const Declaration ************/
@@ -147,6 +148,7 @@ useEffect(() => {
               />
             </fieldset>
           </form>
+          <PasswordStrengthBar style={{width : "80%", margin: "10px 0 0 0"}} minLength={12} password={password} />
           <button className="reg-btn" onClick={handleSubmit}>
             REGISTER
           </button>

@@ -3,6 +3,7 @@ import '../../App.css'
 import './PaymentPage.css'
 import { Link } from 'react-router-dom'
 import { updatePass } from '../ConnectAPI/PeopleManager';
+import PasswordStrengthBar from 'react-password-strength-bar';
 
 function PassPage() {  
 /************ Const Declaration ************/
@@ -79,6 +80,7 @@ function PassPage() {
                             <input className="acc-form-input2" onChange={(e) => setNewPass(e.target.value)} type="password" name="NIF" id="NIF" placeholder='New Password' />
                         </fieldset>
                     </form>
+                    <PasswordStrengthBar style={{width : "70%", margin: "10px 0 0 0"}} minLength={12} password={newpass} />
                     {change && <p className='acc-form-p'>Password Updated</p>}
                     <div className='acc-form-btn'>
                         <button className='acc-btn' onClick={() => handlepass()}>SAVE</button>
