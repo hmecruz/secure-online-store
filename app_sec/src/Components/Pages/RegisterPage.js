@@ -152,7 +152,7 @@ useEffect(() => {
           <button className="reg-btn" onClick={handleSubmit}>
             REGISTER
           </button>
-          <p>By Clicking in register you accept the <Link to='/TermsCond'>Terms and Conditions</Link></p>
+          <p><input type='checkbox'></input>By Clicking in register you accept the <Link to='/TermsCond'>Terms and Conditions</Link></p>
           {emailerror && <p className="errorp"> Not a Valid Email</p>}
           {passerror && <p className="errorp"> Passwords Doesn't Fullfil Requiremets</p>}
           {firsterror && <p className="errorp"> Passwords Don't Match</p>}
