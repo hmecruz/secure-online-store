@@ -64,7 +64,8 @@ Para além destas vulnerabilidades primárias, foram selecionadas algumas vulner
 
 ## ----------------------------------------------------
 ## Resultados de Auditoria
-
+![Resultado da Auditoria: Validity Percentage](analysis/ASVS Results.png)
+![Resultado da Auditoria: Results Tabel](analysis/ASVS Results Tab.png)
 
 ## ----------------------------------------------------
 ## Recursos e Ferramentas Automáticas de Auditoria
