@@ -4,8 +4,10 @@
 \contentsline {figure}{\numberline {1}{\ignorespaces Resultado da Auditoria: Validity Percentage\relax }}{2}{figure.caption.9}%
 \contentsline {figure}{\numberline {2}{\ignorespaces Resultado da Auditoria: Results Tabel\relax }}{2}{figure.caption.10}%
 \addvspace {10\p@ }
+\contentsline {figure}{\numberline {3}{\ignorespaces Exemplo de Detecção - Requerimento: 4.0.2-8.2.1 - (app\_sec.py, rota signup )\relax }}{2}{figure.caption.16}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Correcção - Requerimento: 4.0.2-8.2.1 - (app\_sec.py, rota \_signup )\relax }}{2}{figure.caption.17}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3}{\ignorespaces Função responsável pela obtenção do JWT Token\relax }}{5}{figure.caption.40}%
-\contentsline {figure}{\numberline {4}{\ignorespaces Função responsável pelo envio do JWT Token para o backend\relax }}{6}{figure.caption.41}%
-\contentsline {figure}{\numberline {5}{\ignorespaces Rota responável pela verificação do JWT Token e o login do utilizador\relax }}{7}{figure.caption.42}%
-\contentsline {figure}{\numberline {6}{\ignorespaces Função verify\_google\_token\relax }}{7}{figure.caption.43}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Função responsável pela obtenção do JWT Token\relax }}{6}{figure.caption.42}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Função responsável pelo envio do JWT Token para o backend\relax }}{7}{figure.caption.43}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Rota responável pela verificação do JWT Token e o login do utilizador\relax }}{8}{figure.caption.44}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Função verify\_google\_token\relax }}{8}{figure.caption.45}%
