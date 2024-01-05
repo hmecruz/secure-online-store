@@ -532,5 +532,5 @@ def lookup_pwned_api_password(pwd):
     
 
 if __name__ == "__main__":
-    app.run(debug=False)
+    app.run(debug=False, ssl_context="adhoc")
 
