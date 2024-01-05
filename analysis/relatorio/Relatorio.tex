@@ -32,6 +32,7 @@
 \acro{sio}[SIO]{Segurança Informática e nas Organizações}
 \acro{mfa}[MFA]{Multi-factor Authentication}
 \acro{jwt}[JWT]{JSON Web Token}
+\acro{oidc}[OIDC]{OpenID Connect}
 \end{acronym}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -49,28 +50,28 @@
 \label{chap.Intro}
 \pagenumbering{arabic}
 
-O \ac{asvs} representa um guia essencial de requisitos e testes de segurança para aplicações, fundamentando-se como uma ferramenta crucial para profissionais que se dedicam ao desenvolvimento de soluções informáticas seguras. Este projeto tem como objetivo principal aperfeiçoar/melhorar a loja online original do \ac{deti} por forma a cumprir os requisitos estabelecidos pelo \ac{asvs} de nível 1.
+O \ac{asvs} representa um guia essencial de requisitos e testes de segurança para aplicações, destacando-se como uma ferramenta crucial para profissionais que se dedicam ao desenvolvimento de soluções informáticas seguras. Este projeto tem como objetivo principal aperfeiçoar e melhorar a loja online original do \ac{deti} por forma a cumprir os requisitos estabelecidos pelo \ac{asvs} de nível 1.
 
 Assim, será conduzida uma auditoria de segurança abrangente, resultando na implementação de melhorias e na introdução de novas funcionalidades. A análise de segurança será orientada recorrendo ao \ac{asvs} usando os seguintes recursos: 
 
 \begin{itemize}
-    \item \textbf{ASVS CheckList:} compatível com ASVS version 4.0.2, em \url{https://github.com/shenril/owasp-asvs-checklist}
+    \item \textbf{\ac{asvs} Checklist:} Compatível com \ac{asvs} version 4.0.2, em \url{https://github.com/shenril/owasp-asvs-checklist}.
     \item \textbf{Revisão e Análise Manual de código fonte.}
     \item \textbf{Ferramentas de pesquisa automática \textit{(automatic penetration tests):}}
         \begin{itemize}
-            \item \textbf{\textit{OWASP ZAP (Zed Attack Proxy):}} ferramenta de segurança open source para testar a segurança de aplicações web, para identificar vulnerabilidades no decorrer do desenvolvimento.  
-            \item \textbf{\textit{Bandit:}} ferramenta de segurança open source focada em identificar vulnerabilidades em código Python, analisando o código fonte relativamente a boas práticas, potenciais vulnerabilidades.
-            \item \textbf{\textit{Snyk:}} ferramenta de segurança que identifica vulnerabilidades em bibliotecas de software open-source, com suporte para diversas linguagens de programação, oferecendo ainda soluções para mitigar os riscos inerentes a detecções.
-            \item \textbf{\textit{Nikto:}} ferramenta de código aberto que testa a segurança de servidores web, identificando potenciais vulnerabilidades e/ou configurações incorretas.
-            \item \textbf{\textit{Safety:}} ferramenta para Python developers que verifica e alerta sobre possíveis vulnerabilidades em bibliotecas \textit{3rd party}, melhorando a segurança informática em projetos desenvolvidos com Python.
+            \item \textbf{\textit{OWASP ZAP (Zed Attack Proxy):}} Ferramenta de segurança open source para testar a segurança de aplicações web, para identificar vulnerabilidades no decorrer do desenvolvimento.  
+            \item \textbf{\textit{Bandit:}} Ferramenta de segurança open source focada em identificar vulnerabilidades em código Python, analisando o código fonte relativamente a boas práticas e potenciais vulnerabilidades.
+            \item \textbf{\textit{Snyk:}} Ferramenta de segurança que identifica vulnerabilidades em bibliotecas de software open-source, com suporte para diversas linguagens de programação, oferecendo ainda soluções para mitigar os riscos inerentes a detecções.
+            \item \textbf{\textit{Nikto:}} Ferramenta de código aberto que testa a segurança de servidores web, identificando potenciais vulnerabilidades e/ou configurações incorretas.
+            \item \textbf{\textit{Safety:}} Ferramenta para Python developers que verifica e alerta sobre possíveis vulnerabilidades em bibliotecas \textit{3rd party}, melhorando a segurança informática em projetos desenvolvidos com Python.
         \end{itemize}
 \end{itemize}
 
-Os problemas e vulnerabilidades identificadas/detectadas pelos recursos anteriormente mensionados serão corrigidos, mitigando o seu impacto na aplicação web, tendo em consideração e perioridade as 10 mais importantes/urgentes (\textit{High Priority}), de acordo com \textit{OWASP Top Ten}. \\
+Os problemas e vulnerabilidades identificadas/detectadas pelos recursos anteriormente mensionados serão corrigidos, mitigando o seu impacto na aplicação web, tendo em consideração e prioridade as 10 mais importantes/urgentes (\textit{High Priority}), de acordo com \textit{OWASP Top Ten}. \\
 Além disso, serão incorporadas duas novas funcionalidades de software que pertendem melhorar a segurança da loja online: 
 \begin{enumerate}
-    \item \textbf{\textit{Multi-factor Authentication (MFA):}} utilizando OAuth2.0 em conjunto com a autenticação fornecida pelos serviços \textit{Google Identity}
-    \item \textbf{\textit{Password strength evaluation:}} exigindo um nível mínimo de força e o uso de um serviço externo para verificação de integridade de password.
+    \item \textbf{\textit{Multi-factor Authentication (\ac{mfa}):}} Utilizando OAuth2.0 em conjunto com a autenticação fornecida pelos serviços \textit{Google Identity}
+    \item \textbf{\textit{Password strength evaluation:}} Exigindo um nível mínimo de força e o uso de um serviço externo para verificação da integridade da password.
 \end{enumerate}
 
 %
@@ -81,14 +82,14 @@ Além disso, serão incorporadas duas novas funcionalidades de software que pert
 \label{chap.Auditoria}
 \pagenumbering{arabic}
 
-No seguimento do projecto, foi conduzida uma auditoria abrangente com o objetivo de avaliar a segurança da loja online do \ac{deti} com os requisitos estabelecidos pelo \ac{asvs} de nível 1. A auditoria consistiu numa série de testes automáticos e uma verificação manual de código fonte, permitido assim identificar potenciais vulnerabilidades e problemas de segurança.
+No seguimento do projecto, foi conduzida uma auditoria abrangente com o objetivo de avaliar a segurança da loja online do \ac{deti} com os requisitos estabelecidos pelo \ac{asvs} de nível 1. A auditoria consistiu numa série de testes automáticos e uma verificação manual do código fonte, permitido assim identificar potenciais vulnerabilidades e problemas de segurança.
 
 \section{Recursos Utilizados na Auditoria}
 
 A análise de segurança foi orientada recorrendo ao \ac{asvs} e utilizando a seguinte lista de recursos mensionados na Introdução \ref{chap.Intro}:
 
 \begin{itemize}
-    \item \textbf{ASVS CheckList}
+    \item \textbf{\ac{asvs} Checklist}
     \item \textbf{Revisão e Análise Manual de Código Fonte}
     \item \textbf{Ferramentas de Pesquisa Automática:}
         \begin{itemize}
@@ -102,7 +103,7 @@ A análise de segurança foi orientada recorrendo ao \ac{asvs} e utilizando a se
 
 \section{Vulnerabilidades Identificadas}
 
-As vulnerabilidades identificadas pelos recursos anteriormente mencionados, foram catalogadas na \textbf{ASVS CheckList}, documento \textsc{ASVS-checklist-en.ods}, dando assim uma visão intuitiva e detalhada do estado de segurança da aplicação e um conjuto de resultados obtidos, como podemos verificar nas figuras \ref{fig:asvs_valid} e \ref{fig:asvs_tab}:
+As vulnerabilidades identificadas pelos recursos anteriormente mencionados, foram catalogadas na \textbf{\ac{asvs} Checklist}, documento \textsc{ASVS-checklist-en.ods}, dando assim uma visão intuitiva e detalhada do estado de segurança da aplicação e um conjuto de resultados obtidos, como podemos verificar nas figuras \ref{fig:asvs_valid} e \ref{fig:asvs_tab}:
 
 
 \begin{figure}[H]
@@ -119,16 +120,16 @@ As vulnerabilidades identificadas pelos recursos anteriormente mencionados, fora
       \label{fig:asvs_tab}
 \end{figure}
 
-Como se pode analisar pelas imagens anteriores, o projecto original (presente na pasta \textbf{\textit{app\_org}} contem diversos problemas de segurança e na sua correção será dada prioridade às 10 questões mais importantes e urgentes, conforme definido pelo \textit{OWASP Top Ten} bem como a vulnerabilidades dadas importantes pelos elementos responsáveis do grupo de trabalho, sendo em conta ainda a aplicação de duas novas funcionalidades (referidas em \ref{chap.Intro}):
+Como se pode analisar pelas imagens anteriores, o projecto original (presente na pasta \textbf{\textit{app\_org}} contém diversos problemas de segurança e na sua correção será dada prioridade às 10 questões mais importantes e urgentes, conforme definido pelo \textit{OWASP Top Ten}. Também serão corrigidas as  vulnerabilidades consideradas importantes pelos elementos responsáveis do grupo do projeto. No auxílio a essas correções serão implementadas duas novas funcionalidades (referidas em \ref{chap.Intro}):
 
 \begin{enumerate}
-    \item \textbf{\textit{Multi-factor Authentication (MFA)}}
+    \item \textbf{\textit{Multi-factor Authentication (\ac{mfa})}}
     \item \textbf{\textit{Password Strength Evaluation}}
 \end{enumerate}
 
 \section{Selecção de Vulnerabilidades}
 
-Após análise dos resultados demonstrados em reunião geral dos elementos do grupo de trabalho, foram selecionadas diversas vulnerabilidades para correção primária/prioritária:
+Após análise dos resultados demonstrados em reunião geral com os elementos do grupo do projeto, foram selecionadas diversas vulnerabilidades que exigem uma correção prioritária, visto que constituem uma maior ameaça:
 
 
 \textbf{Nota:}\textit{o simbolo * indica que vulnerabilidades (problema) está correlacionado de certa forma.}
@@ -147,7 +148,7 @@ Após análise dos resultados demonstrados em reunião geral dos elementos do gr
     \item 4.0.2-14.4.3  
 \end{itemize}
 
-Para alem destas vulnerabilidades primárias, foram selecionadas algumas vulnerabilidades extra para efectuar correcção \textit{"secundária"}:
+Para além das vulnerabilidades que exigem uma correção prioritária, foram selecionadas algumas vulnerabilidades extra que irão também contribuir para a mitigação dos problemas de segurança detetados. \textit{"secundária"}:
 
 \begin{itemize}
     \item 4.0.2-2.1.1
@@ -180,18 +181,93 @@ Para alem destas vulnerabilidades primárias, foram selecionadas algumas vulnera
 
 \section{Correcções Prioritárias:}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Requisito: 4.0.2-2.1.5}
+O 5º requisito \ac{asvs} do capítulo 2 (\textit{"Authentication"}), secção 1  (\textit{"Password Security Credentials"}) foi detetado através da análise manual do código.
+Na deteção foram identificadas falhas no sistema de alteração de passwords para utilizadores verificados. Estas falhas não permitiam a realização desta ação e foram corrigidas.  
 
-\subsection*{Requerimento: 4.0.2-2.1.5}
-\subsection*{Requerimento: 4.0.2-5.2.5}
-\subsection*{Requerimento: 4.0.2-5.2.8}
-\subsection*{Requerimento: 4.0.2-5.5.1}
-\subsection*{Requerimento: 4.0.2-8.2.1}
-O 1º requisito ASVS do capítulo 8 (\textit{"Data Protection"}), secção 2 (\textit{"Client-side Data Protection"}), foi detectado através da análise manual do código Backend presente no ficheiro \textbf{app\_sec.py}. Neste, não são definidos cabeçalho \textit{"anti-caching"} por forma a evitar que dados sensíveis sejam armazenados em cache nos browsers modernos, como se pode verificar na Figura \ref{fig:det8.2.1}:
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Requisito: 4.0.2-5.2.5}
+
+O 5º requisito \ac{asvs} do capítulo 5 (\textit{"Input Validation"}), secção 2  (\textit{"Sanitization and Sandboxing Requirements"}) foi detectado através da ferramenta automática, Bandit (Python), no ficheiro \textbf{app\_sec.py}, como se pode visualizar na Figura \ref{fig:det5.2.5}:
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=10cm]{images/detdebug.png}
+      \caption{Detecção Bandit - Requisito: 4.0.2-5.2.5 - (app\_sec.py)}
+      \label{fig:det5.2.5}
+\end{figure}
+
+De forma a proteger ainda mais a aplicação contra \textit{"template injection attacks"} e por forma a solucionar a CWE-94, \textit{"CWE-94: Improper Control of Generation of Code ('Code Injection')"}, foi efectuada a seguinte correcção de código Backend (Figura \ref{fig:cor5.2.5}):
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=10cm]{images/cordebug.png}
+      \caption{Correcção Bandit - Requisito: 4.0.2-5.2.5 - (app\_sec.py)}
+      \label{fig:cor5.2.5}
+\end{figure}
+
+Neste caso, debug deve estar desactivado para evitar injecção de código arbitrário de um potencial atacante.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Requisito: 4.0.2-5.2.8}
+
+O 8º requisito \ac{asvs} do capítulo 5 (\textit{"Input Validation"}), secção 2  (\textit{"Sanitization and Sandboxing Requirements"}) foi detectado através da ferramenta automática, Bandit (Python), no ficheiro \textbf{app\_sec.py}.
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=10cm]{images/detdebug.png}
+      \caption{Detecção Bandit - Requisito: 4.0.2-5.2.5 - (app\_sec.py)}
+      \label{fig:det5.2.8}
+\end{figure}
+
+De forma a proteger ainda mais a aplicação contra por forma a que os conteúdos fornecidos aos utilizadores seja restringidos (ou desactivados), e por forma a solucionar a CWE-94, \textit{"CWE-94: Improper Control of Generation of Code ('Code Injection')"}, foi efectuada a seguinte correcção de código Backend (Figura \ref{fig:cor5.2.8}):
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=10cm]{images/cordebug.png}
+      \caption{Correcção Bandit - Requisito: 4.0.2-5.2.5 - (app\_sec.py)}
+      \label{fig:cor5.2.8}
+\end{figure}
+
+Neste caso, debug deve estar desactivado para evitar injecção de código arbitrário de um potencial atacante.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Requisito: 4.0.2-5.5.1}
+
+O 8º requisito \ac{asvs} do capítulo 5 (\textit{"Input Validation"}), secção 2  (\textit{"Sanitization and Sandboxing Requirements"}) foi detectado através da análise manual do código Backend presente no ficheiro \textbf{app\_sec.py}:
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=10cm]{images/detdebug.png}
+      \caption{Detecção Bandit - Requisito: 4.0.2-5.2.5 - (app\_sec.py)}
+      \label{fig:det5.5.1}
+\end{figure}
+
+Neste, por uma questão de segurança, deve ser ativado HTTPS com SSL, tal como demonstrado na Figura \ref{fig:cor5.5.1}:
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=10cm]{images/cordebug.png}
+      \caption{Correcção Bandit - Requisito: 4.0.2-5.2.5 - (app\_sec.py)}
+      \label{fig:cor5.5.1}
+\end{figure}
+
+No entanto, esta alteração gera um certificado auto-assinado para fins de desenvolvimento, pelo que é importante no \textit{deployment} alterar por forma a conter um certificado de uma Autoridade Certificadora (CA) de confiança, permitindo assim que seja reconhecido pelo browsers modernos mantendo confiança e segurança. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Requisito: 4.0.2-8.2.1}
+O 1º requisito \ac{asvs} do capítulo 8 (\textit{"Data Protection"}), secção 2 (\textit{"Client-side Data Protection"}), foi detectado através da análise manual do código Backend presente no ficheiro \textbf{app\_sec.py}. Neste, não são definidos cabeçalhos \textit{"anti-caching"} por forma a evitar que dados sensíveis sejam armazenados em cache nos browsers modernos, como se pode verificar na Figura \ref{fig:det8.2.1}:
 
 \begin{figure}[H]
       \centering
       \includegraphics[width=16cm]{images/Detecção_8_2_1.png}
-      \caption{Exemplo de Detecção - Requerimento: 4.0.2-8.2.1 - (app\_sec.py, rota signup )}
+      \caption{Exemplo de Detecção - Requisito: 4.0.2-8.2.1 - (app\_sec.py, rota signup )}
       \label{fig:det8.2.1}
 \end{figure}
 
@@ -202,40 +278,210 @@ Assim, por forma a corrigir este problema, foram implementadas respostas (respon
 \begin{figure}[H]
       \centering
       \includegraphics[width=16cm]{images/Correcção_8_2_1.png}
-      \caption{Correcção - Requerimento: 4.0.2-8.2.1 - (app\_sec.py, rota \_signup )}
+      \caption{Correcção - Requisito: 4.0.2-8.2.1 - (app\_sec.py, rota \_signup )}
       \label{fig:cor8.2.1}
 \end{figure}
 
 A principal alteração foi a adição de cabeçalhos de controlo de cache (Cache-Control, Pragma e Expires) na resposta (response) encapsulada nestes. que indicam explicitamente que o conteúdo não deve ser armazenado, evitando assim persistência de dados sensíveis em caches não controladas de browsers, anulando a possibilidade das informações sejam "recuperadas" por utilizadores não autorizados (atacantes).
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Requisito: 4.0.2-8.3.4}
 
-\subsection*{Requerimento: 4.0.2-8.3.4}
-\subsection*{Requerimento: 4.0.2-12.1.1}
-\subsection*{Requerimento: 4.0.2-13.2.2}
-\subsection*{Requerimento: 4.0.2-14.2.2}
-\subsection*{Requerimento: 4.0.2-14.3.2}
-\subsection*{Requerimento: 4.0.2-14.4.3}
+O 8º requisito \ac{asvs} do capítulo 14 (\textit{"Data Protection"}), secção 3  (\textit{"Sensitive Private Data"}) foi detectado através da ferramenta automática OWASP ZAP, no ficheiro \textbf{app\_inserts.py}.
+O não cumprimento deste requisito pode resultar na exposição de dados sensíveis.
 
+
+Para resolver essa questão, foram eliminados todos os comentários e possíveis mensagem de erro que poderiam guiar utilizadores maliciosos a descobrir vulnerabiliades no website e aplicação.
+
+É importante destacar que uma política de processamento de dados sensíveis já estava em vigor na versão anterior do projeto. Essa política consistia na aplicação de técnicas de criptografia para proteger os dados sensíveis durante o armazenamento, garantindo uma camada adicional de segurança.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Requisito: 4.0.2-12.1.1}
+
+O 1º requisito \ac{asvs} do capítulo 12 (\textit{"Files and Resources"}), secção 1 (\textit{"File Upload Requirements"}, foi detectado através da ferramente automática Snyk.
+
+Esta vulnerabilidade afeta um pacote utilizado (@adobe/css-tools) afectando selectors de CSS inválidos e manipulando os mesmos. Ao aceitar ficheiros de grande dimensão, estes podem provocar uma exposição a ataques de Negação de Serviço (REDoS/DoS) ao website.
+
+Para corrigir esta vulnerabilidade foram atualizadas as bibliotecas testing-library/jest-dom e  adobe/css-tools, utilizadas no frontend, para as versões 5.17.0 e 4.3.2, respetivamente.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Requisito: 4.0.2-13.2.2}
+
+O 2º requisito \ac{asvs} do capítulo 13 (\textit{"Web Services"}), secção 2  (\textit{"RESTful Web Service Verification Requirements"}) foi detectado através da ferramente automática Snyk.
+
+
+Esta vulnerabilidade foi corrigida pela atualização da biblioteca \textit{"postcss"} para uma versão superior ou igual a 8.4.31, permitindo que os dados transmitidos em JSON estivessem no formato correto.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Requisito: 4.0.2-14.2.2}
+
+O 2º requisito \ac{asvs} do capítulo 14 (\textit{"Configuration"}), secção 2  (\textit{"Dependency"}) foi detectado através através da análise manual do código.
+O não cumprimento deste requisito pode levar a falhas de segurança.
+
+Para resolver essa questão, todos os utilizadores de teste e administradores foram removidos no processo de criação da base de dados. Essa medida visa garantir que informações sensíveis não estejam presentes em ambientes de produção.
+
+A remoção dos administradores, em espefíco, do código também contribuiu para reforçar a segurança, uma vez que a presença de contas de administrador poderia representar um risco significativo. Se tais contas permanececem no ficheiro \textbf{ db\_inserts}, podiam ser exploradas por atacantes que tentam obter privilégios não autorizados. Além disso, a existência de administradores não necessários aumenta o risco de ataques e pode resultar em ações não autorizadas que requerem privilégios elevados.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Requisito: 4.0.2-14.3.2}
+
+O 2º requisito \ac{asvs} do capítulo 14 (\textit{"Configuration"}), secção 3  (\textit{"Unintended Security Disclosure Requirements"}) foi detectado através da análise manual do código, no ficheiro \textbf{app\_sec.py}.
+O não cumprimento deste requisito pode resultar na exposição de dados sensíveis dos utilizadores, assim como vulnerabilidades presentes no website e na aplicação, devido à possível divulgação de mensagens de erro."
+
+
+Para corrigir este problema, quando se pretende executar a aplicação Flask modo de debug enconta-se desativado, ou seja, com a opção definida como False.
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=8cm]{images/14_3_2.png}
+      \caption{Correção do Requisito: 4.0.2-14.3.2 - (app\_sec.py)}
+      \label{fig:det14_3_2}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Requisito: 4.0.2-14.4.3}
+O 3º requisito \ac{asvs} do capítulo 14 (\textit{"Configuration"}), secção 4  (\textit{"HTTP Security Headers Requirements"}) foi detectado através da ferramenta automática OWASP ZAP.
+O não cumprimento deste requisito deixa o website mais vulnerável a ameaças, como ataques JavaScript injection, Cross-Site Scripting, entre outros.
+
+Para mitigar esta vulnerabilidade foram adicionados cabeçalho CSP a todas às respostas HTTP feitas pelo backend. Os cabeçalhos adicionados têm como por objetivo evitar problemas de segurança relacionados ao armazenamento em cache, garantido assim, que as respostas não serão armazenadas localmente nos dispositivos dos utilizadores.
+
+A figura \ref{fig:exemplo14_4_3} é um exemplo de um cabeçalho adicionado a uma resposta de modo a obter a segurança pretendida.
+
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=14cm]{images/exemplo14_4_3.png}
+      \caption{Exemplo da correção do requisito: 4.0.2-14.4.3 - (app\_sec.py)}
+      \label{fig:exemplo14_4_3}
+\end{figure}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Correcções Secundárias:}
 
 
-\subsection*{Requerimento: 4.0.2-2.1.1}
-\subsection*{Requerimento: 4.0.2-2.1.2}
-\subsection*{Requerimento: 4.0.2-2.1.7}
-\subsection*{Requerimento: 4.0.2-2.1.8}
-\subsection*{Requerimento: 4.0.2-2.1.12}
-\subsection*{Requerimento: 4.0.2-3.2.3}
-\subsection*{Requerimento: 4.0.2-3.3.1}
-\subsection*{Requerimento: 4.0.2-3.4.1}
-\subsection*{Requerimento: 4.0.2-3.4.2}
-\subsection*{Requerimento: 4.0.2-3.4.3}
-\subsection*{Requerimento: 4.0.2-3.4.4}
-\subsection*{Requerimento: 4.0.2-5.1.5}
-\subsection*{Requerimento: 4.0.2-8.3.3}
-\subsection*{Requerimento: 4.0.2-14.3.3}
-\subsection*{Requerimento: 4.0.2-14.4.2}
-\subsection*{Requerimento: 4.0.2-14.4.5}
-\subsection*{Requerimento: 4.0.2-14.4.5}
+\subsection*{Requisito: 4.0.2-2.1.1 e 4.0.2-2.1.2}
+O 1º e 2º requisito \ac{asvs} do capítulo 2 (\textit{"Authentication"}), secção 1  (\textit{"Password Security Credentials"}) foi detetado através da análise manual do código.
+
+Para corrigir esta vulnerabilidade, no backend foi criada uma função que garanta que as passwords cumpram um conjunto de  requesitos. Esses requesitos são:
+
+\begin{enumerate}
+    \item Passwords têm obrigatoriamente de ter um tamanho superior a 12 caracteres. Múltiplos espaços consecutivos são contados como apenas um carácter
+    \item Passwords não podem ter um tamanho superior a 128 caracteres.
+\end{enumerate}
+
+Aqui podemos ver como estes requesitos são verificados.
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=14cm]{images/pass_req.png}
+      \caption{Correcção - Requisito: 4.0.2-2.1.1 e 2.1.2 - (app\_sec.py)}
+      \label{fig:pass_req}
+\end{figure}
+
+Aqui podemos ver como a função é utilizada.
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=14cm]{images/use_pass_req.png}
+      \caption{Correcção - Requisito: 4.0.2-2.1.1 e 2.1.2 - (app\_sec.py)}
+      \label{fig:use pass_req}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Requisito: 4.0.2-2.1.7}
+O 7º requisito \ac{asvs} do capítulo 2 (\textit{"Authentication"}), secção 1  (\textit{"Password Security Credentials"}) foi detetado através da análise manual do código.
+
+Esta vulnerabilidade foi corrigida aplicando a função \texttt{lookup\_pwned\_api\_password} no backend que retorna se a password foi encontrada em data breaches ou não. Caso tenha sido, um popup irá alertar o utilizador desta vulnerabilidade e encaminhá-lo para a página de alteração de password.
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=14cm]{images/lookup_pwned_api_password.png}
+      \caption{Correcção - Requisito: 4.0.2-2.1.7  - (app\_sec.py)}
+      \label{fig:lookup_pwned_api_password}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Requisito: 4.0.2-2.1.8}
+O 8º requisito \ac{asvs} do capítulo 2 (\textit{"Authentication"}), secção 1  (\textit{"Password Security Credentials"}) foi detetado através da análise manual do código.
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=16cm]{images/2_1_8.png}
+      \caption{Correcção - Requisito: 4.0.2-2.1.8  - (RegisterPage.js)}
+      \label{fig:2_1_8}
+\end{figure}
+
+A correção desta vulnerabilidade baseou-se na adição de uma barra indicadora, que demonstra de forma visual e intuitiva a força da password que o utilizador deseja utilizar. O resultado desta implementação pode ser verificado pela figura \ref{fig:2_1_8_barra}.
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=16cm]{images/2_1_8_barra.png}
+      \caption{Correcção - Requisito: 4.0.2-2.1.8  - (RegisterPage.js)}
+      \label{fig:2_1_8_barra}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Requisito: 4.0.2-2.1.12}
+O 12º requisito \ac{asvs} do capítulo 2 (\textit{"Authentication"}), secção 1  (\textit{"Password Security Credentials"}) foi detetado através da análise manual do código.
+
+Esta vulnerabilidade apenas ocorria na página de alteração de password. Portanto, foi mitigada nesta página pela aplicação de mecanismos anteriormente aplicados noutras páginas que envolvem passwords.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Requisito: 4.0.2-3.4.1}
+
+O 3º requisito \ac{asvs} do capítulo 3 (\textit{"Session\_Management"}), secção 4  (\textit{"Cookie-based Session Management"}) foi detetado através da análise manual do código.
+
+Esta vulnerabilidade apenas ocorria na criação do cookie de sessão. Portanto, foi corrigida fornecendo ao cookie de sessão o parametro necessário para obter o paramtro fornecido.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Requisito: 4.0.2-3.4.2}
+
+O 3º requisito \ac{asvs} do capítulo 3 (\textit{"Session\_Management"}), secção 4  (\textit{"Cookie-based Session Management"}) foi detetado através da análise manual do código.
+
+Esta vulnerabilidade apenas ocorria na criação do cookie de sessão. Portanto, foi corrigida fornecendo ao cookie de sessão o parametro necessário para obter o paramtro fornecido.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Requisito: 4.0.2-3.4.3}
+
+O 3º requisito \ac{asvs} do capítulo 3 (\textit{"Session\_Management"}), secção 4  (\textit{"Cookie-based Session Management"}) foi detetado através da análise manual do código.
+
+Esta vulnerabilidade apenas ocorria na criação do cookie de sessão. Portanto, foi corrigida fornecendo ao cookie de sessão o parametro necessário para obter o paramtro fornecido.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Requisito: 4.0.2-8.3.3}
+
+O 3º requisito \ac{asvs} do capítulo 8 (\textit{"Data Protection"}), secção 1  (\textit{"Sensitive Private Data"}) foi detetado através da análise manual do código.
+O não cumprimento deste requisito pode resultar em uma quebra de confiança entre o website e os clientes, pois estes não têm uma compreensão clara de como seus dados sensíveis podem ser utilizados.
+
+Para lidar com esse problema, foram implementados\textit{ "Termos e Condições"}. Todos os utiliadores são obrigados a aceitar ou rejeitar esses termos. Dependendo da resposta do utilizador, o acesso ao website ou a outras funcionalidades pode ser concedido ou negado.
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=14cm]{images/T&C.jpg}
+      \caption{Correcção - Requisito: 4.0.2-8.3.3}
+      \label{fig:T&C}
+\end{figure}
+
+Ao criar \textit{"Termos e Condições"} promovemos transparência com os utilizadores, uma vez que eles têm conhecimento de como os seus dados podem ser usados. Essa abordagem reflete um compromisso com a comunicação clara e a proteção da privacidade dos utilizadores.
 
 
 
@@ -254,11 +500,25 @@ Foram implementadas duas funcionalidades de software com o objetivo de melhorar 
 
 \section{Password Strength Evaluation}
 
-A necessidade de passwords fortes e seguras é essencial para a segurança do website e do utilizador. Para cumprir com este requisito, foram aplicadas medidas imperativas para a criação ou alteração de uma password, tais como, a verificação de tamanho e variedade de caracteres usados, a avaliação da força da password e a verificação de correspondências com data breaches. 
+A necessidade de passwords fortes e seguras é essencial para a segurança do website e do utilizador.
+Para cumprir este requisito, foram aplicadas medidas imperativas para a criação ou alteração de uma password, tais como, a verificação de tamanho e variedade de caracteres usados, a avaliação da força da password e a verificação de correspondências com data breaches. 
 
-Para a verificação de correspondências com data breaches, a função \texttt{lookup\_pwned\_api\_password} foi implementada, fazendo uso da API do Have I Been Pwned. Esta função verifica se a password já foi descoberta em data breaches e consequentemente insegura.
-Também foi verificado que esta api é segura devido ao uso da propriedade k-anonymity, onde apenas é fornecido os primeiros 5 caracteres do hash da password para a api retornar uma lista de hashes de passwords. A partir dessa lista é procurado o hash completo igual ao hash da password a ser avaliada para então tirar conclusões. 
+Para garantir uma password forte, na sua criação ou alteração é verificado se cumpre os critérios impostos. Esta operação pode-se observar pela figura \ref{fig:2_1_1e2-feature}.
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=10cm]{images/2_1_1e2.png}
+      \caption{Função de verificação da password  - (app\_sec.py)}
+      \label{fig:2_1_1e2-feature}
+\end{figure}
 
+Finalmente, para a verificação de correspondências com data breaches, a função \texttt{lookup\_pwned\_api\_password} foi implementada, fazendo uso da API do Have I Been Pwned. Esta função verifica se a password já foi descoberta em data breaches e consequentemente insegura.
+Também foi verificado que esta api é segura devido ao uso da propriedade k-anonymity, onde apenas é fornecido os primeiros 5 caracteres do hash da password para a api retornar uma lista de hashes de passwords. A partir dessa lista é procurado o hash completo igual ao hash da password a ser avaliada para então tirar conclusões. Esta função pode ser analisada pela figura\ref{fig:lookup_pwned_api_password-feature}.
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=14cm]{images/lookup_pwned_api_password.png}
+      \caption{Função lookup\_pwned\_api\_password  - (app\_sec.py)}
+      \label{fig:lookup_pwned_api_password-feature}
+\end{figure}
 
 \section{\ac{mfa}}
 
@@ -281,29 +541,29 @@ O processo de autenticação com \ac{mfa}, usando o Google Identity e OAuth 2.0,
 
 Esta abordagem proporciona uma camada adicional de segurança, garantindo que apenas utilizadores autorizados, que passaram pela autenticação em dois fatores, possam aceder ao website.
 
-Envio do JWT Token do frontend para o backend.
+Envio do \ac{jwt} Token do frontend para o backend.
 
  \begin{figure}[H]
       \centering
       \includegraphics[width=16cm]{images/google_login_front.png}
-      \caption{Função responsável pela obtenção do JWT Token}
+      \caption{Função responsável pela obtenção do \ac{jwt} Token}
       \label{fig:login_google}
     \end{figure}
 
  \begin{figure}[H]
       \centering
       \includegraphics[width=16cm]{images/call_login_google.jpg}
-      \caption{Função responsável pelo envio do JWT Token para o backend}
+      \caption{Função responsável pelo envio do \ac{jwt} Token para o backend}
       \label{fig:login_google}
     \end{figure}
 
-De modo a verificar a autentencidade da JWT Token enviada pelo frontend recorremos à função verify\_google\_token.
+De modo a verificar a autentencidade da \ac{jwt} Token enviada pelo frontend recorremos à função verify\_google\_token.
 Após essa vaidação realizamos o login do utilizador
 
    \begin{figure}[H]
       \centering
       \includegraphics[width=16cm]{images/MFA_login_google.png}
-      \caption{Rota responável pela verificação do JWT Token e o login do utilizador}
+      \caption{Rota responável pela verificação do \ac{jwt} Token e o login do utilizador}
       \label{fig:login_google}
     \end{figure}
 
@@ -328,10 +588,13 @@ Em conclusão, este projeto desempenhou um papel fundamental na elevação dos p
 
 A identificação e resolução das principais questões de segurança, delineadas pelo \ac{asvs}, não fortaleceram apenas a resistência da aplicação a potenciais ameaças, mas também contribuíram para a melhoria geral da integridade e confidencialidade dos dados dos utilizadores. A explicação detalhada do impacto das correções evidencia o compromisso com a construção de uma aplicação robusta e a sua segurança.
 
-Além da correção das vulnerabiliades detetadas, provenientes da realização da auditoria, a adição de duas novas funcionalidades, Autenticação Multi-Fator \ac{mfa} com OAuth 2.0 e Google Identity, juntamente com a avaliação da força de senha por meio de um serviço externo, aumentou significativamente a segurança da loja online, Detitalismo.
+Além da correção das vulnerabiliades detetadas, provenientes da realização da auditoria, a adição de duas novas funcionalidades, Autenticação Multi-Fator (\ac{mfa}) com OAuth 2.0 e Google Identity, juntamente com a avaliação da força de senha por meio de um serviço externo, aumentou significativamente a segurança da loja online, Detitalismo.
 
 Este projecto ilustra claramente as consequências significativas no mundo real das práticas seguras de programação para aplicações e/ou soluções Web. A negligência em relação às boas práticas e segurança pode resultar em violações de dados e privacidade, perdas financeiras, furto de identidade e danos à reputação de uma organização ou utilizador comum.
 
+Contudo, é fundamental referir que, apesar de todo o esforço e empenho disponibilizado neste projecto, ainda existem vulnerabilidades presentes, as quais podem ser usadas por um potencial atacante. Esta situação deve-se ao facto de, na opinião dos elementos dos grupo de trabalho, serem necessárias posteriores auditorias para corrigir todos os erros e vulnerabilidades presentes.
+
+Assim, o grupo de trabalho gostaria de reforçar a ideia de que auditorias periódicas e uma constante vigilância são fundamentais para proporcionar aplicações web mais seguras e robustas contra ataques maliciosos, protegendo utilizadores e dados tendo em conta Confidencialidade, Integridade e Disponibilidade de serviços.
 
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

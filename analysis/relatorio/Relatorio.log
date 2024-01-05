@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2023.10.21)  5 JAN 2024 14:00
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2023.10.21)  5 JAN 2024 21:37
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1030,6 +1030,14 @@ although it is yet undefined on input line 3.
 Package acronym Info: Label `acro:deti' newly defined as it shall be overridden
 
 although it is yet undefined on input line 4.
+Package acronym Info: Label `acro:ua' newly defined as it shall be overridden
+although it is yet undefined on input line 4.
+Package acronym Info: Label `acro:asvs' newly defined as it shall be overridden
+
+although it is yet undefined on input line 4.
+Package acronym Info: Label `acro:oidc' newly defined as it shall be overridden
+
+although it is yet undefined on input line 15.
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
 <to be read again> 
@@ -1044,7 +1052,10 @@ although it is yet undefined on input line 13.
 
  [2
 
-] (./Relatorio.lof)
+] (./Relatorio.lof
+Package acronym Info: Label `acro:jwt' newly defined as it shall be overridden
+although it is yet undefined on input line 26.
+)
 \tf@lof=\write6
 \openout6 = `Relatorio.lof'.
 
@@ -1056,18 +1067,15 @@ pdfTeX warning (ext4): destination with the same identifier (name{sio}) has bee
 n already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.48 \chapter
+l.49 \chapter
              {Introdução}]
 Cap\'{\i }tulo 1.
-Package acronym Info: Label `acro:asvs' newly defined as it shall be overridden
-
-although it is yet undefined on input line 52.
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.73     \item \textbf
-                      {\textit{Password strength evaluation:}} exigindo um n...
+l.74     \item \textbf
+                      {\textit{Password strength evaluation:}} Exigindo um n...
 [1
 
 ]
@@ -1083,26 +1091,26 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.80 \chapter
+l.81 \chapter
              {Auditoria} [2]
 Cap\'{\i }tulo 2.
-<images/ASVS Results.png, id=174, 837.1275pt x 484.81125pt>
+<images/ASVS Results.png, id=227, 837.1275pt x 484.81125pt>
 File: images/ASVS Results.png Graphic file (type png)
 <use images/ASVS Results.png>
-Package pdftex.def Info: images/ASVS Results.png  used on input line 110.
+Package pdftex.def Info: images/ASVS Results.png  used on input line 111.
 (pdftex.def)             Requested size: 455.24408pt x 263.64357pt.
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.114 
+l.115 
        [1
 
 ]
-<images/ASVS Results Tab.png, id=180, 1060.96375pt x 386.44376pt>
+<images/ASVS Results Tab.png, id=233, 1060.96375pt x 386.44376pt>
 File: images/ASVS Results Tab.png Graphic file (type png)
 <use images/ASVS Results Tab.png>
-Package pdftex.def Info: images/ASVS Results Tab.png  used on input line 117.
+Package pdftex.def Info: images/ASVS Results Tab.png  used on input line 118.
 (pdftex.def)             Requested size: 455.24408pt x 165.81967pt.
 
 
@@ -1117,9 +1125,8 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.134 \textbf{Nota:}
-                    \textit{o simbolo * indica que vulnerabilidades (problem...
-[2 <./images/ASVS Results.png> <./images/ASVS Results Tab.png>]
+l.133 
+       [2 <./images/ASVS Results.png> <./images/ASVS Results Tab.png>]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 22.48724pt, for example:
@@ -1129,25 +1136,46 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
 
 [3]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 22.48724pt, for example:
+(fancyhdr)                \setlength{\headheight}{22.48724pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
+
+[4]
 Cap\'{\i }tulo 3.
-<images/Detecção_8_2_1.png, id=194, 909.3975pt x 439.6425pt>
-File: images/Detecção_8_2_1.png Graphic file (type png)
-<use images/Detecção_8_2_1.png>
-Package pdftex.def Info: images/Detecção_8_2_1.png  used on input line 193.
-(pdftex.def)             Requested size: 455.24408pt x 220.08904pt.
+<images/detdebug.png, id=254, 376.40625pt x 73.27374pt>
+File: images/detdebug.png Graphic file (type png)
+<use images/detdebug.png>
+Package pdftex.def Info: images/detdebug.png  used on input line 198.
+(pdftex.def)             Requested size: 284.52756pt x 55.39232pt.
+<images/cordebug.png, id=256, 376.40625pt x 73.27374pt>
+File: images/cordebug.png Graphic file (type png)
+<use images/cordebug.png>
+Package pdftex.def Info: images/cordebug.png  used on input line 207.
+(pdftex.def)             Requested size: 284.52756pt x 55.39232pt.
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.197 
+l.211 
        [1
 
-]
-<images/Correcção_8_2_1.png, id=205, 885.3075pt x 495.8525pt>
-File: images/Correcção_8_2_1.png Graphic file (type png)
-<use images/Correcção_8_2_1.png>
-Package pdftex.def Info: images/Correcção_8_2_1.png  used on input line 204.
-(pdftex.def)             Requested size: 455.24408pt x 254.9848pt.
+ <./images/detdebug.png>]
+File: images/detdebug.png Graphic file (type png)
+<use images/detdebug.png>
+Package pdftex.def Info: images/detdebug.png  used on input line 222.
+(pdftex.def)             Requested size: 284.52756pt x 55.39232pt.
+File: images/cordebug.png Graphic file (type png)
+<use images/cordebug.png>
+Package pdftex.def Info: images/cordebug.png  used on input line 231.
+(pdftex.def)             Requested size: 284.52756pt x 55.39232pt.
+File: images/detdebug.png Graphic file (type png)
+<use images/detdebug.png>
+Package pdftex.def Info: images/detdebug.png  used on input line 246.
+(pdftex.def)             Requested size: 284.52756pt x 55.39232pt.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1161,9 +1189,18 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.212 \subsection
-                 *{Requerimento: 4.0.2-8.3.4} [2 <./images/Detecção_8_2_1.png
-> <./images/Correcção_8_2_1.png>]
+l.250 
+       [2 <./images/cordebug.png>]
+File: images/cordebug.png Graphic file (type png)
+<use images/cordebug.png>
+Package pdftex.def Info: images/cordebug.png  used on input line 255.
+(pdftex.def)             Requested size: 284.52756pt x 55.39232pt.
+<images/Detecção_8_2_1.png, id=277, 909.3975pt x 439.6425pt>
+File: images/Detecção_8_2_1.png Graphic file (type png)
+<use images/Detecção_8_2_1.png>
+Package pdftex.def Info: images/Detecção_8_2_1.png  used on input line 269.
+(pdftex.def)             Requested size: 455.24408pt x 220.08904pt.
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 22.48724pt, for example:
@@ -1176,10 +1213,13 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.3}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.247 \chapter
-              {Software Features} [3]
-Overfull \vbox (1.03288pt too high) has occurred while \output is active []
-
+l.276 
+       [3 <./images/Detecção_8_2_1.png>]
+<images/Correcção_8_2_1.png, id=285, 885.3075pt x 495.8525pt>
+File: images/Correcção_8_2_1.png Graphic file (type png)
+<use images/Correcção_8_2_1.png>
+Package pdftex.def Info: images/Correcção_8_2_1.png  used on input line 280.
+(pdftex.def)             Requested size: 455.24408pt x 254.9848pt.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1189,29 +1229,128 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
 
-[4]
+pdfTeX warning (ext4): destination with the same identifier (name{page.4}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.306 
+       [4 <./images/Correcção_8_2_1.png>]
+Overfull \hbox (0.67018pt too wide) in paragraph at lines 307--308
+[]\T1/cmr/m/n/10 Para cor-ri-gir esta vul-ne-ra-bi-li-dade fo-ram atu-a-li-za-d
+as as bi-bli-o-te-cas testing-library/jest-dom e adobe/css-
+ []
+
+<images/14_3_2.png, id=297, 167.87718pt x 42.1575pt>
+File: images/14_3_2.png Graphic file (type png)
+<use images/14_3_2.png>
+Package pdftex.def Info: images/14_3_2.png  used on input line 343.
+(pdftex.def)             Requested size: 227.62204pt x 57.16101pt.
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 22.48724pt, for example:
+(fancyhdr)                \setlength{\headheight}{22.48724pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
+
+[5 <./images/14_3_2.png>]
+<images/exemplo14_4_3.png, id=309, 434.8245pt x 66.84975pt>
+File: images/exemplo14_4_3.png Graphic file (type png)
+<use images/exemplo14_4_3.png>
+Package pdftex.def Info: images/exemplo14_4_3.png  used on input line 362.
+(pdftex.def)             Requested size: 398.33858pt x 61.24136pt.
+<images/pass_req.png, id=311, 322.20375pt x 84.315pt>
+File: images/pass_req.png Graphic file (type png)
+<use images/pass_req.png>
+Package pdftex.def Info: images/pass_req.png  used on input line 388.
+(pdftex.def)             Requested size: 398.33858pt x 104.242pt.
+<images/use_pass_req.png, id=312, 664.73344pt x 30.1125pt>
+File: images/use_pass_req.png Graphic file (type png)
+<use images/use_pass_req.png>
+Package pdftex.def Info: images/use_pass_req.png  used on input line 397.
+(pdftex.def)             Requested size: 398.33858pt x 18.0451pt.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 22.48724pt, for example:
+(fancyhdr)                \setlength{\headheight}{22.48724pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
+
+[6 <./images/exemplo14_4_3.png> <./images/pass_req.png>]
+<images/lookup_pwned_api_password.png, id=323, 302.93175pt x 146.34676pt>
+File: images/lookup_pwned_api_password.png Graphic file (type png)
+<use images/lookup_pwned_api_password.png>
+Package pdftex.def Info: images/lookup_pwned_api_password.png  used on input li
+ne 411.
+(pdftex.def)             Requested size: 398.33858pt x 192.45255pt.
+<images/2_1_8.png, id=325, 423.38174pt x 10.23825pt>
+File: images/2_1_8.png Graphic file (type png)
+<use images/2_1_8.png>
+Package pdftex.def Info: images/2_1_8.png  used on input line 424.
+(pdftex.def)             Requested size: 455.24408pt x 11.00885pt.
+<images/2_1_8_barra.png, id=327, 324.61275pt x 28.30576pt>
+File: images/2_1_8_barra.png Graphic file (type png)
+<use images/2_1_8_barra.png>
+Package pdftex.def Info: images/2_1_8_barra.png  used on input line 432.
+(pdftex.def)             Requested size: 455.24408pt x 39.69861pt.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 22.48724pt, for example:
+(fancyhdr)                \setlength{\headheight}{22.48724pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
+
+[7 <./images/use_pass_req.png> <./images/lookup_pwned_api_password.png> <./imag
+es/2_1_8.png> <./images/2_1_8_barra.png>]
+<images/T&C.jpg, id=344, 743.1765pt x 22.8855pt>
+File: images/T&C.jpg Graphic file (type jpg)
+<use images/T&C.jpg>
+Package pdftex.def Info: images/T&C.jpg  used on input line 479.
+(pdftex.def)             Requested size: 398.33858pt x 12.26648pt.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 22.48724pt, for example:
+(fancyhdr)                \setlength{\headheight}{22.48724pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
+
+[8 <./images/T&C.jpg>]
 Cap\'{\i }tulo 4.
+<images/2_1_1e2.png, id=356, 211.38976pt x 55.407pt>
+File: images/2_1_1e2.png Graphic file (type png)
+<use images/2_1_1e2.png>
+Package pdftex.def Info: images/2_1_1e2.png  used on input line 509.
+(pdftex.def)             Requested size: 284.52756pt x 74.58145pt.
+File: images/lookup_pwned_api_password.png Graphic file (type png)
+<use images/lookup_pwned_api_password.png>
+Package pdftex.def Info: images/lookup_pwned_api_password.png  used on input li
+ne 518.
+(pdftex.def)             Requested size: 398.33858pt x 192.45255pt.
+
+Overfull \hbox (29.49648pt too wide) in paragraph at lines 514--521
+[]\T1/cmr/m/n/10 Finalmente, para a ve-ri-fi-ca-��o de cor-res-pon-d�n-cias com
+ data bre-a-ches, a fun-��o \T1/cmtt/m/n/10 lookup_pwned_api_password
+ []
+
+[9
+
+ <./images/2_1_1e2.png>]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ac' on input line 263.
+(hyperref)                removing `\@ac' on input line 523.
 
-[5
-
-]
-Package acronym Info: Label `acro:jwt' newly defined as it shall be overridden
-although it is yet undefined on input line 277.
-<images/google_login_front.png, id=252, 869.49844pt x 420.06938pt>
+<images/google_login_front.png, id=369, 869.49844pt x 420.06938pt>
 File: images/google_login_front.png Graphic file (type png)
 <use images/google_login_front.png>
-Package pdftex.def Info: images/google_login_front.png  used on input line 288.
+Package pdftex.def Info: images/google_login_front.png  used on input line 548.
 
 (pdftex.def)             Requested size: 455.24408pt x 219.93721pt.
-<images/call_login_google.jpg, id=253, 575.14874pt x 275.0275pt>
-File: images/call_login_google.jpg Graphic file (type jpg)
-<use images/call_login_google.jpg>
-Package pdftex.def Info: images/call_login_google.jpg  used on input line 295.
-(pdftex.def)             Requested size: 455.24408pt x 217.69739pt.
-
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 22.48724pt, for example:
@@ -1220,11 +1359,16 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
 
-[6 <./images/google_login_front.png>]
-<images/MFA_login_google.png, id=265, 685.8122pt x 502.87875pt>
+[10]
+<images/call_login_google.jpg, id=382, 575.14874pt x 275.0275pt>
+File: images/call_login_google.jpg Graphic file (type jpg)
+<use images/call_login_google.jpg>
+Package pdftex.def Info: images/call_login_google.jpg  used on input line 555.
+(pdftex.def)             Requested size: 455.24408pt x 217.69739pt.
+<images/MFA_login_google.png, id=386, 685.8122pt x 502.87875pt>
 File: images/MFA_login_google.png Graphic file (type png)
 <use images/MFA_login_google.png>
-Package pdftex.def Info: images/MFA_login_google.png  used on input line 305.
+Package pdftex.def Info: images/MFA_login_google.png  used on input line 565.
 (pdftex.def)             Requested size: 455.24408pt x 333.81932pt.
 
 
@@ -1235,11 +1379,11 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
 
-[7 <./images/call_login_google.jpg>]
-<images/verify_token.png, id=270, 581.17125pt x 192.72pt>
+[11 <./images/google_login_front.png> <./images/call_login_google.jpg>]
+<images/verify_token.png, id=394, 581.17125pt x 192.72pt>
 File: images/verify_token.png Graphic file (type png)
 <use images/verify_token.png>
-Package pdftex.def Info: images/verify_token.png  used on input line 314.
+Package pdftex.def Info: images/verify_token.png  used on input line 574.
 (pdftex.def)             Requested size: 455.24408pt x 150.96498pt.
 
 
@@ -1250,43 +1394,43 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-10.48724pt}.
 
-[8 <./images/MFA_login_google.png> <./images/verify_token.png>] [9
+[12 <./images/MFA_login_google.png> <./images/verify_token.png>] [13
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 342--343
+Underfull \hbox (badness 10000) in paragraph at lines 605--606
 
  []
 
-[10
+[14
 
 ]
-Underfull \hbox (badness 7344) in paragraph at lines 400--402
+Underfull \hbox (badness 7344) in paragraph at lines 663--665
 []\T1/cmr/m/n/10 MITRE: A Community-Developed List of Soft-ware and Hard-ware W
 e-ak-ness Ty-pes. |
  []
 
 
-Overfull \hbox (101.44649pt too wide) in paragraph at lines 404--406
+Overfull \hbox (101.44649pt too wide) in paragraph at lines 667--669
 []\T1/cmr/m/n/10 ASVS Chec-klist - Com-pa-t�-vel com ASVS ver-sion 4.0.2 [] 
  []
 
 
-Overfull \hbox (198.84157pt too wide) in paragraph at lines 408--410
+Overfull \hbox (198.84157pt too wide) in paragraph at lines 671--673
 []\T1/cmr/m/n/10 OWASP: Open Web Ap-pli-ca-tion Se-cu-rity Pro-ject [] 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 412--414
+Underfull \hbox (badness 10000) in paragraph at lines 675--677
 []\T1/cmr/m/n/10 OWASP: Open Web Ap-pli-ca-tion Se-cu-rity Pro-ject - TOP 10
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 416--418
+Underfull \hbox (badness 10000) in paragraph at lines 679--681
 []\T1/cmr/m/n/10 OWASP: Open Web Ap-pli-ca-tion Se-cu-rity Pro-ject - Zed At-ta
 ck Proxy. |
  []
 
-[11
+[15
 
 ] (./Relatorio.aux)
 
@@ -1299,13 +1443,13 @@ Package logreq Info: Writing requests to 'Relatorio.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 23578 strings out of 478287
- 406665 string characters out of 5849288
- 1141184 words of memory out of 5000000
- 41309 multiletter control sequences out of 15000+600000
+ 23710 strings out of 478287
+ 409359 string characters out of 5849288
+ 1144650 words of memory out of 5000000
+ 41413 multiletter control sequences out of 15000+600000
  487664 words of font info for 70 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 74i,12n,120p,1088b,1660s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 74i,12n,120p,1088b,1662s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t1.enc}{/usr/share/texmf/
 fonts/enc/dvips/cm-super/cm-super-ts1.enc}</usr/share/texlive/texmf-dist/fonts/
 type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texmf/fonts/type1/public/cm-sup
@@ -1319,10 +1463,10 @@ ype1/public/cm-super/sfrm0900.pfb></usr/share/texmf/fonts/type1/public/cm-super
 share/texmf/fonts/type1/public/cm-super/sfrm1440.pfb></usr/share/texmf/fonts/ty
 pe1/public/cm-super/sfrm2488.pfb></usr/share/texmf/fonts/type1/public/cm-super/
 sfti1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt1000.pfb>
-Output written on Relatorio.pdf (22 pages, 1324868 bytes).
+Output written on Relatorio.pdf (27 pages, 1431009 bytes).
 PDF statistics:
- 409 PDF objects out of 1000 (max. 8388607)
- 330 compressed objects within 4 object streams
- 103 named destinations out of 1000 (max. 500000)
- 134 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 536 PDF objects out of 1000 (max. 8388607)
+ 427 compressed objects within 5 object streams
+ 120 named destinations out of 1000 (max. 500000)
+ 189 words of extra memory for PDF output out of 10000 (max. 10000000)
 
