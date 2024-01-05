@@ -98,10 +98,11 @@ def login_google():
 
         #Register in case user does not exist yet
         if not user:
-            # Create a new user account if the user doesn't exist
-            user = User(fname=name, lname="", email=email, nick=name, passwd="", nib=None, role="User")
-            db_session.add(user)
-            db_session.commit()
+            response = jsonify("There is no account with this email, use the one you registered")
+            response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+            response.headers['Pragma'] = 'no-cache'
+            response.headers['Expires'] = '0'
+            return response
 
         response = jsonify(1)
         response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'

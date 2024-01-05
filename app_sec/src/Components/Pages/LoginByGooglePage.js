@@ -23,6 +23,10 @@ function LoginByGooglePage() {
     logGoogle(response.credential).then(function (result) {
       if(result === 1) {
         navigatetoHome();
+      }else if(result === 0){
+
+      }else{
+        alert(result);
       }
     });
 
